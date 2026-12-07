@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="MELTEC · Congelados. ¿Aprendes o solo pasas el año? Un proyecto de jóvenes de Chía para descongelar la forma en que vivimos la educación.">
+<meta name="theme-color" content="#19203A">
+<title>MELTEC · ¿Aprendes o solo pasas el año?</title>
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400..900&family=Manrope:wght@400..800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ========================================================
+   Lo que se edita fácil está en CONFIG, al inicio del <script>:
+   redes, videos, WhatsApp del merch, formulario y PDF del fanzine.
+========================================================= */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+    --navy: #19203A;   --navy-2: #141A30;  /* oficial + sombra */
+    --deep: #1C4880;                       /* oficial */
+    --cyan: #3CB1E5;                       /* oficial */
+    --sky:  #AED9F5;                       /* oficial */
+    --frost:#D5EAF9;                       /* oficial */
+    --chip: #FFC93C;   --chip-d: #C99400;  /* amarillo de Icebit = calor */
+    --ember:#FF8A3D;                       /* naranja de la luz de los retratos (solo brillos) */
+    --soft: #9DB3CF;
+    --text: #C9DAEE;
+    --paper:#EEF4F9;
+
+    --display: "Unbounded", sans-serif;
+    --body: "Manrope", system-ui, sans-serif;
+    --mono: "Space Mono", ui-monospace, monospace;
+    --ease: cubic-bezier(.22, 1, .36, 1);
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 80px; background: var(--navy); }
+body { font-family: var(--body); color: var(--frost); background: var(--navy); overflow-x: hidden; line-height: 1.5; }
+body.locked { overflow: hidden; }
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--chip); outline-offset: 3px; border-radius: 6px; }
+
+.wrap { width: min(1180px, 100% - 32px); margin: 0 auto; }
+.display, h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -.02em; line-height: 1.02; }
+h2 { font-size: clamp(32px, 5vw, 64px); text-wrap: balance; }
+h2 .ice { color: var(--sky); } h2 .warm { color: var(--chip); }
+.label { display: inline-flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: var(--sky); margin-bottom: 20px; }
+.label .deg { color: var(--navy); background: var(--sky); padding: 2px 8px; border-radius: 4px; font-weight: 700; letter-spacing: 0; }
+.label .deg.hot { background: var(--chip); }
+.lead { font-size: clamp(17px, 1.5vw, 20px); line-height: 1.65; color: var(--text); max-width: 620px; }
+section { position: relative; padding: clamp(80px, 11vw, 140px) 0; }
+
+/* Botones */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 16px 26px; border-radius: 10px; font-weight: 800; font-size: 15px; letter-spacing: .2px; transition: transform .15s ease, box-shadow .15s ease, background .2s, border-color .2s; }
+.btn.hot { background: var(--chip); color: var(--navy); box-shadow: 0 5px 0 var(--chip-d); }
+.btn.hot:hover { transform: translateY(-2px); box-shadow: 0 7px 0 var(--chip-d); }
+.btn.hot:active { transform: translateY(5px); box-shadow: 0 0 0 var(--chip-d); }
+.btn.cold { border: 2px solid rgba(174,217,245,.4); color: var(--frost); }
+.btn.cold:hover { border-color: var(--sky); background: rgba(174,217,245,.08); }
+.btn.dark { background: var(--navy); color: var(--frost); box-shadow: 0 5px 0 #0B0F1E; }
+.btn.dark:hover { transform: translateY(-2px); }
+.btn[aria-disabled="true"] { opacity: .55; pointer-events: none; }
+
+/* =========================================================
+   BARRA SUPERIOR
+========================================================= */
+.top { position: fixed; top: 0; left: 0; right: 0; z-index: 50; transition: background .3s, box-shadow .3s; }
+.top.solid { background: rgba(20,26,48,.9); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 1px 0 rgba(174,217,245,.12); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 20px; }
+.logo { color: var(--frost); display: flex; }
+.logo svg { height: 44px; width: auto; transition: transform .3s var(--ease); }
+.logo:hover svg { transform: rotate(-6deg) scale(1.06); }
+.menu { display: flex; gap: 24px; font-family: var(--mono); font-size: 13px; text-transform: uppercase; letter-spacing: .5px; }
+.menu a { opacity: .75; position: relative; padding: 4px 0; transition: opacity .2s, color .2s; }
+.menu a:hover, .menu a.on { opacity: 1; color: var(--chip); }
+.burger { display: none; width: 44px; height: 44px; border-radius: 10px; border: 1px solid rgba(174,217,245,.3); flex-direction: column; justify-content: center; align-items: center; gap: 5px; }
+.burger span { width: 20px; height: 2px; background: var(--frost); transition: transform .25s, opacity .25s; }
+.burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* =========================================================
+   1. INICIO — la foto congelada
+========================================================= */
+.hero { padding: 0; min-height: 100svh; overflow: hidden; cursor: crosshair; touch-action: pan-y; }
+.hero .photo, .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero .photo { background: url("img/equipo/grupo.jpg") 62% 30% / cover no-repeat; filter: grayscale(1) contrast(1.15) brightness(1.05); }
+.hero .tint { position: absolute; inset: 0; background: linear-gradient(100deg, rgba(60,177,229,.85) 0%, rgba(60,177,229,.35) 40%, rgba(255,138,61,.55) 62%, rgba(255,201,60,.75) 100%); mix-blend-mode: color; pointer-events: none; }
+.hero canvas { pointer-events: none; }
+.hero .shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(25,32,58,.96) 0%, rgba(25,32,58,.82) 32%, rgba(25,32,58,.12) 62%, rgba(25,32,58,0) 100%), linear-gradient(0deg, var(--navy) 0%, transparent 28%); }
+.hero-text { position: relative; z-index: 5; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: 120px 0 100px; max-width: 760px; pointer-events: none; }
+.hero-text a, .hero-text button { pointer-events: auto; }
+.hero h1 { font-size: clamp(42px, 6.6vw, 96px); line-height: .98; margin-bottom: 26px; text-wrap: balance; }
+.hero h1 .ice { color: var(--sky); text-shadow: 0 0 30px rgba(174,217,245,.35); }
+.hero h1 .warm { color: var(--chip); }
+/* tres renglones: ¿Aprendes? / o / ¿pasas el año? */
+.hero h1 .ln { display: block; white-space: nowrap; }
+.hero h1 .o { display: flex; align-items: center; gap: .32em; font-size: .7em; font-weight: 400; line-height: 1; margin: .16em 0 .2em; color: #FFFFFF; }
+.hero h1 .o::before, .hero h1 .o::after { content: ""; height: 3px; border-radius: 3px; width: 1.3em; background: linear-gradient(90deg, var(--sky), var(--cyan)); }
+.hero h1 .o::after { background: linear-gradient(90deg, var(--chip), rgba(255,201,60,0)); width: 2.2em; }
+@media (max-width: 600px) { .hero h1 { font-size: min(42px, 9.4vw); } }
+.hero .lead { margin-bottom: 34px; max-width: 520px; }
+.actions { display: flex; gap: 14px; flex-wrap: wrap; }
+.hint { position: absolute; z-index: 6; right: 140px; bottom: 34px; display: flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 13px; background: rgba(25,32,58,.7); backdrop-filter: blur(6px); padding: 10px 14px; border-radius: 8px; border: 1px solid rgba(174,217,245,.25); transition: opacity .5s; pointer-events: none; }
+.hint .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--chip); animation: pulse 1.6s infinite; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255,201,60,.7); } 100% { box-shadow: 0 0 0 12px rgba(255,201,60,0); } }
+.hint.gone { opacity: 0; }
+.meter { position: absolute; z-index: 6; left: max(16px, calc((100% - 1180px) / 2)); bottom: 34px; display: flex; align-items: center; gap: 12px; font-family: var(--mono); font-size: 12px; color: var(--soft); pointer-events: none; }
+.meter .bar { width: 160px; height: 6px; border-radius: 6px; background: rgba(174,217,245,.15); overflow: hidden; }
+.meter .fill { height: 100%; width: 0; background: linear-gradient(90deg, var(--cyan), var(--chip)); transition: width .3s; }
+
+/* =========================================================
+   ICEBIT ACOMPAÑANTE
+========================================================= */
+.buddy { position: fixed; z-index: 45; right: 18px; bottom: 18px; width: 96px; transition: transform .4s var(--ease); }
+.buddy.away { transform: translateY(160%); }
+.buddy .poses { position: relative; cursor: pointer; }
+.buddy img { width: 100%; display: none; filter: drop-shadow(0 10px 18px rgba(0,0,0,.45)); animation: bob 3s ease-in-out infinite; }
+.buddy img.on { display: block; }
+.buddy img.hop { animation: hop .5s var(--ease); }
+@keyframes bob { 50% { transform: translateY(-8px) rotate(2deg); } }
+@keyframes hop { 40% { transform: translateY(-22px) scale(1.05, .95); } }
+.buddy .say { position: absolute; right: 84px; bottom: 54px; width: max-content; max-width: 220px; background: var(--frost); color: var(--navy); font-weight: 800; font-size: 14px; line-height: 1.3; padding: 10px 13px; border-radius: 14px 14px 4px 14px; box-shadow: 0 6px 20px rgba(0,0,0,.3); transition: opacity .3s, transform .3s var(--ease); }
+.buddy .say.hide { opacity: 0; transform: translateY(6px) scale(.96); pointer-events: none; }
+
+/* =========================================================
+   2. LO QUE CONGELAMOS — datos
+========================================================= */
+.problem { background: linear-gradient(180deg, var(--navy) 0%, var(--navy-2) 100%); }
+.problem-head { display: grid; grid-template-columns: 1.1fr .9fr; gap: 50px; align-items: end; margin-bottom: 60px; }
+.data { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.stat { position: relative; overflow: hidden; border-radius: 18px; padding: 26px 22px 22px; background: linear-gradient(160deg, rgba(28,72,128,.55), rgba(25,32,58,.6)); border: 1px solid rgba(174,217,245,.15); min-height: 250px; display: flex; flex-direction: column; }
+.stat:first-child { grid-column: span 2; background: linear-gradient(160deg, rgba(255,201,60,.16), rgba(25,32,58,.6)); border-color: rgba(255,201,60,.3); }
+.stat .num { font-family: var(--display); font-weight: 800; font-size: clamp(46px, 5.5vw, 76px); line-height: 1; color: var(--sky); margin-bottom: 14px; }
+.stat:first-child .num { color: var(--chip); }
+.stat p { color: var(--text); font-size: 15px; line-height: 1.5; flex: 1; }
+.stat cite { display: block; margin-top: 14px; font-style: normal; font-family: var(--mono); font-size: 12px; color: var(--soft); }
+.stat cite a { text-decoration: underline; text-underline-offset: 2px; }
+/* Escarcha que se derrite cuando la tarjeta aparece */
+.stat::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at 20% 10%, rgba(213,234,249,.5), transparent 40%), radial-gradient(circle at 90% 80%, rgba(213,234,249,.35), transparent 45%), linear-gradient(160deg, rgba(213,234,249,.35), rgba(213,234,249,.1)); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); transition: opacity 1.2s ease .2s; }
+.stat.in::after { opacity: 0; }
+.verdict { margin-top: 60px; display: flex; align-items: center; gap: clamp(16px, 3vw, 40px); flex-wrap: wrap; font-family: var(--display); font-weight: 800; font-size: clamp(30px, 5vw, 66px); line-height: 1; }
+.verdict .neq { color: var(--chip); font-size: 1.2em; }
+.verdict .a { color: var(--soft); text-decoration: line-through; text-decoration-color: rgba(255,201,60,.8); text-decoration-thickness: 4px; }
+
+/* =========================================================
+   3. VIDEOS
+========================================================= */
+.videos-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 44px; }
+.reels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+/* Carátula: capa de hielo arriba, foto del video, panel azul noche con el título */
+.reel { position: relative; display: block; aspect-ratio: 9 / 16; border-radius: 20px; overflow: hidden; background: var(--navy); border: 1px solid rgba(174,217,245,.2); box-shadow: 0 18px 40px rgba(0,0,0,.35); transition: transform .35s var(--ease), border-color .3s, box-shadow .3s; }
+.reel:nth-child(even) { transform: translateY(36px); }
+.reel:hover { transform: translateY(-8px); border-color: var(--chip); box-shadow: 0 26px 50px rgba(0,0,0,.45); }
+.reel:nth-child(even):hover { transform: translateY(28px); }
+.reel .bg { position: absolute; left: 0; right: 0; top: 0; height: 72%; background-size: cover; background-position: center top; filter: saturate(.82) contrast(1.05); transform: scale(1.02); transform-origin: center top; transition: filter .5s, transform .8s var(--ease); }
+.reel .bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(25,32,58,.5), transparent 32%), linear-gradient(0deg, rgba(28,72,128,.45), transparent 45%); }
+.reel:hover .bg { filter: none; transform: scale(1.07); }
+.reel::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 30px; z-index: 3; pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 40' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23D5EAF9'/%3E%3Cstop offset='1' stop-color='%23AED9F5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M0,0H300V10L288,10L283,30L278,10L262,10L258,22L254,10L236,10L230,38L224,10L204,10L200,20L196,10L176,10L171,28L166,10L146,10L142,18L138,10L118,10L112,34L106,10L86,10L82,22L78,10L58,10L53,30L48,10L30,10L26,20L22,10L0,10Z'/%3E%3C/svg%3E") top / 100% 100% no-repeat; }
+.reel .top { position: absolute; top: 34px; left: 12px; right: 12px; z-index: 3; display: flex; justify-content: space-between; align-items: center; }
+.reel .net { font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: 1px; background: var(--chip); color: var(--navy); padding: 4px 8px; border-radius: 6px; }
+.reel .num { font-family: var(--display); font-weight: 800; font-size: 13px; color: #fff; background: rgba(25,32,58,.6); padding: 3px 8px; border-radius: 6px; }
+/* grano + escarcha sobre la foto */
+.reel .bg::before { content: ""; position: absolute; inset: 0; z-index: 1; opacity: .35; mix-blend-mode: overlay;
+    background: radial-gradient(rgba(255,255,255,.55) 1px, transparent 1.4px) 0 0 / 5px 5px; }
+/* gancho tipo sticker: la frase grande del video */
+.reel .hook { position: absolute; left: 12px; bottom: calc(33% + 22px); z-index: 3; display: flex; flex-direction: column; align-items: flex-start; gap: 5px; transform: rotate(-4deg); transform-origin: left bottom; transition: transform .4s var(--ease); }
+.reel:hover .hook { transform: rotate(-2deg) scale(1.04); }
+.reel .hook span { font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: 21px; line-height: 1; letter-spacing: -.3px; padding: 6px 10px 7px; border-radius: 7px; background: var(--frost); color: var(--navy); box-shadow: 3px 3px 0 var(--navy); }
+.reel .hook span.hl { background: var(--chip); }
+.reel .hook.arriba { bottom: auto; top: 74px; transform: rotate(3deg); transform-origin: left top; }
+.reel:hover .hook.arriba { transform: rotate(1deg) scale(1.04); }
+.reel .hook span:nth-child(2) { margin-left: 14px; }
+/* Icebit asomándose por el borde del panel */
+.reel .buddy { position: absolute; right: 8px; bottom: calc(33% - 16px); z-index: 4; width: 64px; filter: drop-shadow(0 0 0 #fff) drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 8px 10px rgba(0,0,0,.4)); transform: rotate(8deg); transition: transform .45s var(--ease); }
+.reel:hover .buddy { transform: rotate(-4deg) translateY(-8px) scale(1.08); }
+/* pines del chip a los lados del panel */
+.reel .pins { position: absolute; left: 0; right: 0; bottom: 14%; z-index: 3; height: 0; pointer-events: none; }
+.reel .pins::before, .reel .pins::after { content: ""; position: absolute; top: 0; width: 6px; height: 34px; background: repeating-linear-gradient(180deg, var(--chip) 0 6px, transparent 6px 14px); }
+.reel .pins::before { left: 0; border-radius: 0 3px 3px 0; }
+.reel .pins::after { right: 0; border-radius: 3px 0 0 3px; }
+.reel .go { display: flex; align-items: center; gap: 8px; margin-top: auto; }
+.reel .play { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--chip); color: var(--navy); display: grid; place-items: center; box-shadow: 0 0 0 4px rgba(255,201,60,.2); transition: transform .3s var(--ease); }
+.reel .play svg { width: 14px; height: 14px; }
+.reel:hover .play { transform: scale(1.15); }
+.reel .cap { position: absolute; left: 0; right: 0; bottom: 0; height: 33%; z-index: 2; background: var(--navy); padding: 18px 16px 14px; display: flex; flex-direction: column; justify-content: flex-start; gap: 6px; }
+.reel .cap .tag { padding-right: 64px; }
+.reel .cap::before { content: ""; position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: 18px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 20' preserveAspectRatio='none'%3E%3Cpath fill='%2319203A' d='M0,20V11C40,3 70,16 110,8C150,0 190,15 230,7C260,1 285,9 300,5V20Z'/%3E%3C/svg%3E") bottom / 100% 100% no-repeat; }
+.reel .cap::after { content: ""; position: absolute; left: 16px; top: 2px; width: 34px; height: 3px; border-radius: 2px; background: var(--chip); }
+.reel .tag { font-family: var(--mono); font-style: normal; font-size: 11px; color: var(--cyan); }
+.reel b { font-family: var(--display); font-weight: 700; font-size: 15.5px; line-height: 1.22; color: #fff; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.reel small { color: var(--soft); font-size: 12.5px; transition: color .3s; }
+.reel:hover small { color: var(--chip); }
+.reel.soon { border-style: dashed; }
+.reel.soon .play { background: rgba(174,217,245,.2); color: var(--frost); box-shadow: none; }
+.follow { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 76px; }
+.follow p { color: var(--soft); margin-right: 6px; }
+@media (max-width: 560px) {
+    .reel .cap { height: 40%; padding: 14px 10px 10px; gap: 4px; }
+    .reel .play { width: 24px; height: 24px; box-shadow: none; }
+    .reel .play svg { width: 11px; height: 11px; }
+    .reel .hook { left: 8px; bottom: calc(40% + 14px); gap: 3px; }
+    .reel .hook span { font-size: 13px; padding: 4px 6px 5px; box-shadow: 2px 2px 0 var(--navy); }
+    .reel .hook span:nth-child(2) { margin-left: 8px; }
+    .reel .hook, .reel .hook.arriba { top: 56px; bottom: auto; transform: rotate(-3deg); transform-origin: left top; }
+    .reel .bg::before { opacity: .2; }
+    .reel .buddy { width: 40px; right: 4px; bottom: calc(40% - 10px); }
+    .reel .pins { display: none; }
+    .reel .tag { display: none; }
+    .reel b { font-size: 12.5px; -webkit-line-clamp: 4; }
+    .reel small { font-size: 11px; }
+    .reel .top { left: 8px; right: 8px; top: 30px; }
+    .reel .net { font-size: 9px; padding: 3px 6px; }
+    .follow { margin-top: 30px; }
+    .follow .btn { width: 100%; }
+}
+
+/* =========================================================
+   4. TEST
+========================================================= */
+.test { background: radial-gradient(circle at 80% 30%, rgba(60,177,229,.18), transparent 50%), var(--navy-2); }
+.test-card { display: grid; grid-template-columns: auto 1fr; gap: clamp(20px, 4vw, 60px); align-items: center; padding: clamp(28px, 5vw, 60px); border-radius: 28px; background: linear-gradient(135deg, var(--deep), #142a55); border: 1px solid rgba(174,217,245,.2); position: relative; overflow: hidden; }
+.test-card .icebit { width: clamp(120px, 16vw, 210px); filter: drop-shadow(0 20px 30px rgba(0,0,0,.4)); animation: bob 3.4s ease-in-out infinite; }
+.test-card h2 { margin-bottom: 18px; }
+.test-card .lead { margin-bottom: 30px; }
+.scale { display: flex; gap: 8px; margin-top: 26px; flex-wrap: wrap; font-family: var(--mono); font-size: 12px; }
+.scale span { padding: 6px 10px; border-radius: 6px; background: rgba(20,26,48,.5); color: var(--soft); }
+
+.quiz { position: fixed; inset: 0; z-index: 90; background: var(--navy); display: flex; flex-direction: column; opacity: 0; pointer-events: none; transform: translateY(20px); transition: opacity .3s, transform .4s var(--ease); }
+.quiz.open { opacity: 1; pointer-events: auto; transform: none; }
+.q-top { display: flex; align-items: center; gap: 16px; width: min(820px, 100% - 32px); margin: 22px auto 0; }
+.q-close { width: 42px; height: 42px; border-radius: 10px; font-size: 26px; color: var(--soft); display: grid; place-items: center; }
+.q-close:hover { background: rgba(174,217,245,.1); }
+.q-bar { flex: 1; height: 14px; border-radius: 99px; background: rgba(174,217,245,.12); overflow: hidden; }
+.q-fill { height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, var(--cyan), var(--chip)); transition: width .5s var(--ease); }
+.q-temp { font-family: var(--mono); font-weight: 700; font-size: 14px; color: var(--navy); background: var(--sky); padding: 4px 9px; border-radius: 6px; min-width: 52px; text-align: center; transition: background .4s; }
+.q-body { flex: 1; overflow-y: auto; width: min(820px, 100% - 32px); margin: 0 auto; padding: 34px 0 24px; }
+.q-head { display: flex; align-items: flex-end; gap: 16px; margin-bottom: 26px; }
+.q-head img { width: 96px; flex-shrink: 0; animation: bob 3s ease-in-out infinite; }
+.q-head .bubble { flex: 1; background: var(--frost); color: var(--navy); font-family: var(--display); font-weight: 700; font-size: clamp(18px, 2.4vw, 24px); line-height: 1.25; padding: 18px 22px; border-radius: 20px 20px 20px 6px; }
+.q-head small { display: block; font-family: var(--mono); font-size: 12px; font-weight: 400; color: var(--deep); margin-bottom: 6px; letter-spacing: 1px; }
+.opts { display: grid; gap: 12px; }
+.opt { display: flex; align-items: center; gap: 16px; text-align: left; width: 100%; padding: 16px 18px; border-radius: 14px; border: 2px solid rgba(174,217,245,.2); background: rgba(28,72,128,.25); font-weight: 700; font-size: 16px; color: var(--frost); transition: border-color .15s, background .15s, transform .1s; animation: optIn .45s var(--ease) backwards; animation-delay: calc(var(--i) * 60ms); }
+@keyframes optIn { from { opacity: 0; transform: translateX(-14px); } }
+.opt:hover { border-color: rgba(174,217,245,.5); }
+.opt:active { transform: scale(.99); }
+.opt .k { width: 32px; height: 32px; border-radius: 8px; border: 2px solid rgba(174,217,245,.3); display: grid; place-items: center; font-family: var(--mono); font-size: 13px; flex-shrink: 0; }
+.opt.sel { border-color: var(--chip); background: rgba(255,201,60,.1); }
+.opt.sel .k { background: var(--chip); border-color: var(--chip); color: var(--navy); }
+.q-foot { border-top: 1px solid rgba(174,217,245,.15); padding: 18px 0; }
+.q-foot .in { width: min(820px, 100% - 32px); margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+.q-foot .hint2 { font-family: var(--mono); font-size: 13px; color: var(--soft); }
+.btn:disabled { opacity: .4; cursor: not-allowed; transform: none; box-shadow: none; }
+.result { text-align: center; padding-top: 6px; }
+.result img { width: 170px; margin: 0 auto 6px; animation: hop .7s var(--ease); }
+.result .badge { display: inline-block; font-family: var(--mono); font-weight: 700; color: var(--navy); padding: 6px 14px; border-radius: 6px; margin-bottom: 14px; }
+.result h3 { font-size: clamp(32px, 5vw, 54px); margin-bottom: 14px; }
+.result p { max-width: 560px; margin: 0 auto 12px; color: var(--text); font-size: 17px; line-height: 1.65; }
+.result .tip { max-width: 560px; margin: 20px auto 26px; text-align: left; padding: 16px 18px; border-radius: 12px; background: rgba(255,201,60,.08); border: 1px dashed rgba(255,201,60,.5); }
+.result .tip b { font-family: var(--mono); font-size: 12px; color: var(--chip); display: block; margin-bottom: 4px; letter-spacing: 1px; }
+.result .actions { justify-content: center; }
+
+/* =========================================================
+   5. LO QUE NUNCA DIJE EN CLASE — cubos de hielo
+========================================================= */
+.never-head { display: grid; grid-template-columns: 1fr auto; gap: 30px; align-items: end; margin-bottom: 46px; }
+.cubes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.cube { position: relative; aspect-ratio: 1; border-radius: 22px; padding: 22px; text-align: left; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden;
+    background: linear-gradient(145deg, rgba(213,234,249,.95), rgba(174,217,245,.85) 45%, rgba(60,177,229,.75));
+    color: var(--navy); box-shadow: inset 0 0 0 2px rgba(255,255,255,.6), inset 8px 8px 0 rgba(255,255,255,.35), 0 18px 30px -18px rgba(0,0,0,.7);
+    transition: transform .3s var(--ease), background .8s ease, box-shadow .8s ease; }
+.cube:nth-child(4n+1) { transform: rotate(-2deg); } .cube:nth-child(4n+2) { transform: rotate(1.5deg); }
+.cube:nth-child(4n+3) { transform: rotate(-1deg); } .cube:nth-child(4n+4) { transform: rotate(2deg); }
+.cube:hover { transform: rotate(0) scale(1.03); }
+.cube .txt { font-family: var(--display); font-weight: 700; font-size: clamp(15px, 1.4vw, 18px); line-height: 1.3; filter: blur(7px); opacity: .55; transition: filter .8s ease, opacity .8s ease; }
+.cube .who { font-family: var(--mono); font-size: 11px; opacity: 0; transition: opacity .6s ease .4s; }
+.cube .tap { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--mono); font-size: 12px; letter-spacing: 1px; color: var(--deep); transition: opacity .3s; }
+.cube::after { content: ""; position: absolute; top: 14px; right: 18px; width: 30px; height: 10px; border-radius: 6px; background: rgba(255,255,255,.75); transform: rotate(-30deg); transition: opacity .5s; }
+.cube.melted { background: linear-gradient(160deg, #FFF6DD, #FFE6A6); box-shadow: 0 18px 30px -18px rgba(0,0,0,.7); }
+.cube.melted .txt { filter: none; opacity: 1; }
+.cube.melted .who { opacity: .6; }
+.cube.melted .tap, .cube.melted::after { opacity: 0; }
+.drop { position: absolute; width: 8px; height: 12px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: var(--cyan); pointer-events: none; z-index: 3; }
+.cube.add { background: transparent; border: 2px dashed rgba(174,217,245,.4); box-shadow: none; color: var(--frost); align-items: center; justify-content: center; text-align: center; gap: 8px; }
+.cube.add .plus { font-family: var(--display); font-size: 40px; color: var(--chip); line-height: 1; }
+.cube.add:hover { border-color: var(--chip); }
+
+.modal { position: fixed; inset: 0; z-index: 95; display: grid; place-items: center; padding: 16px; background: rgba(10,14,28,.7); backdrop-filter: blur(4px); opacity: 0; pointer-events: none; transition: opacity .25s; }
+.modal.open { opacity: 1; pointer-events: auto; }
+.modal form { width: min(480px, 100%); background: var(--frost); color: var(--navy); border-radius: 22px; padding: 28px; transform: translateY(16px) scale(.97); transition: transform .3s var(--ease); }
+.modal.open form { transform: none; }
+.modal h3 { font-size: 22px; margin-bottom: 8px; }
+.modal p { font-size: 14px; color: var(--deep); margin-bottom: 14px; }
+.modal textarea { width: 100%; min-height: 110px; resize: vertical; border: 2px solid var(--sky); border-radius: 12px; padding: 12px 14px; font: 600 16px var(--body); color: var(--navy); background: #fff; }
+.modal textarea:focus { outline: none; border-color: var(--deep); }
+.modal .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 14px; flex-wrap: wrap; }
+.modal .count { font-family: var(--mono); font-size: 12px; color: var(--deep); }
+.modal .btn.cold { color: var(--navy); border-color: var(--sky); }
+
+/* =========================================================
+   6. FANZINE — sección en papel
+========================================================= */
+.zine { background: var(--paper); color: var(--navy);
+    background-image: radial-gradient(rgba(25,32,58,.07) 1px, transparent 1.2px); background-size: 7px 7px; }
+.zine .label { color: var(--deep); } .zine .label .deg { background: var(--chip); }
+.zine .lead { color: #3A4A68; }
+.zine h2 .ice { color: var(--deep); }
+.zine-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(30px, 5vw, 70px); align-items: center; }
+.steps { list-style: none; margin: 32px 0 34px; display: grid; gap: 14px; counter-reset: s; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 46px 1fr; gap: 14px; align-items: start; }
+.steps li::before { content: counter(s); width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--navy); display: grid; place-items: center; font-family: var(--display); font-weight: 800; }
+.steps b { font-family: var(--display); font-weight: 700; display: block; margin-bottom: 2px; }
+.steps span { color: #3A4A68; font-size: 15px; }
+.zine .actions .btn.cold { color: var(--navy); border-color: var(--navy); }
+.zine .actions .btn.cold:hover { background: rgba(25,32,58,.06); }
+.zine small.note { display: block; margin-top: 14px; font-family: var(--mono); font-size: 12px; color: #5A6A86; }
+
+.spread { position: relative; height: clamp(360px, 42vw, 520px); }
+.page { position: absolute; width: 58%; aspect-ratio: 3 / 4; background: #fff; padding: 18px; box-shadow: 0 20px 40px -20px rgba(25,32,58,.5); transition: transform .5s var(--ease); display: flex; flex-direction: column; gap: 10px; filter: contrast(1.05); }
+.page::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(0,0,0,.08) 1px, transparent 1.3px); background-size: 4px 4px; mix-blend-mode: multiply; pointer-events: none; }
+.page.p1 { left: 0; top: 6%; transform: rotate(-6deg); z-index: 1; }
+.page.p2 { right: 0; top: 0; transform: rotate(4deg); z-index: 2; }
+.page.p3 { left: 22%; bottom: 0; transform: rotate(-1deg); z-index: 3; width: 52%; }
+.spread:hover .p1 { transform: rotate(-10deg) translateX(-14px); }
+.spread:hover .p2 { transform: rotate(8deg) translateX(14px); }
+.page .h { font-family: var(--display); font-weight: 900; font-size: clamp(16px, 2vw, 26px); line-height: .95; text-transform: uppercase; }
+.page .img { flex: 1; background: url("img/equipo/grupo.jpg") center / cover; filter: grayscale(1) contrast(1.6) brightness(1.1); }
+.page .scribble { font-family: var(--mono); font-size: 11px; line-height: 1.4; }
+.page .tape { position: absolute; top: -10px; left: 50%; width: 80px; height: 22px; transform: translateX(-50%) rotate(-3deg); background: rgba(255,201,60,.75); }
+.page.p3 .img { background-image: url("img/icebit/icebit.png"); background-size: contain; background-repeat: no-repeat; filter: grayscale(1) contrast(2); }
+.page .stamp { position: absolute; right: 12px; bottom: 12px; font-family: var(--mono); font-size: 10px; font-weight: 700; border: 2px solid var(--navy); padding: 3px 6px; transform: rotate(-8deg); }
+
+.fold { margin-top: clamp(60px, 8vw, 100px); }
+.fold h3 { font-size: clamp(20px, 2.4vw, 28px); margin-bottom: 24px; }
+.fold-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.fold-step { background: #fff; border: 2px solid var(--navy); border-radius: 14px; padding: 16px; }
+.fold-step svg { width: 100%; height: 110px; margin-bottom: 10px; }
+.fold-step svg .sheet { fill: var(--frost); stroke: var(--navy); stroke-width: 2; }
+.fold-step svg .line { stroke: var(--navy); stroke-width: 2; stroke-dasharray: 5 4; fill: none; }
+.fold-step svg .cut { stroke: #E0474C; stroke-width: 3; }
+.fold-step svg .move { animation: foldIt 2.6s ease-in-out infinite; transform-box: fill-box; }
+@keyframes foldIt { 0%, 20% { transform: none; } 50%, 80% { transform: var(--to); } 100% { transform: none; } }
+.fold-step b { font-family: var(--display); font-size: 15px; display: block; margin-bottom: 4px; }
+.fold-step span { font-size: 14px; color: #3A4A68; }
+
+/* =========================================================
+   7. MERCH
+========================================================= */
+.merch-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 44px; }
+.shop { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.item { border-radius: 18px; overflow: hidden; background: rgba(28,72,128,.3); border: 1px solid rgba(174,217,245,.15); transition: transform .3s var(--ease), border-color .3s; display: flex; flex-direction: column; }
+.item:hover { transform: translateY(-6px); border-color: var(--chip); }
+.item .pic { aspect-ratio: 1; overflow: hidden; background: rgba(174,217,245,.06); position: relative; }
+.item .pic img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease); }
+.item:hover .pic img { transform: scale(1.06); }
+.item .info { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.item h3 { font-size: 17px; font-weight: 700; }
+.item.soon { border-style: dashed; background: rgba(28,72,128,.14); }
+.item.soon .pic { display: grid; place-items: center; background: repeating-linear-gradient(-45deg, rgba(174,217,245,.04) 0 12px, rgba(174,217,245,.08) 12px 24px); }
+.item.soon .pic img { width: 46%; height: auto; object-fit: contain; opacity: .55; filter: grayscale(.4); }
+.item.soon:hover .pic img { transform: none; }
+.item .desc { font-size: 13.5px; line-height: 1.5; color: #BACBE2; }
+.item .price { font-family: var(--mono); color: var(--chip); font-size: 14px; }
+.item .buy { margin-top: auto; padding-top: 12px; font-family: var(--mono); font-size: 13px; color: var(--sky); }
+.item:hover .buy { color: var(--chip); }
+.slot-empty { background: repeating-linear-gradient(-45deg, rgba(174,217,245,.06) 0 12px, rgba(174,217,245,.1) 12px 24px) !important; }
+.slot-empty img { visibility: hidden; }
+.slot-empty::after { content: "📷 " attr(data-slot); position: absolute; inset: 0; display: grid; place-items: center; padding: 14px; text-align: center; font-family: var(--mono); font-size: 11px; color: var(--soft); word-break: break-all; }
+
+/* =========================================================
+   8. EQUIPO — retratos que se descongelan
+========================================================= */
+.team-head { max-width: 640px; margin-bottom: 50px; }
+.team { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.member .portrait { position: relative; aspect-ratio: 2 / 3; border-radius: 20px; overflow: hidden; margin-bottom: 18px; background: #000; }
+.member img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) brightness(.75) contrast(1.1); transform: scale(1.04); transition: filter 1.2s ease, transform 1.2s var(--ease); }
+.member .portrait::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 30% 20%, rgba(213,234,249,.45), transparent 45%), linear-gradient(160deg, rgba(174,217,245,.4), rgba(60,177,229,.15)); mix-blend-mode: screen; transition: opacity 1.2s ease; }
+.member:hover img, .member.thaw img { filter: none; transform: none; }
+.member:hover .portrait::after, .member.thaw .portrait::after { opacity: 0; }
+.member h3 { font-size: 24px; margin-bottom: 4px; }
+.member p { color: var(--text); }
+.member .role { font-family: var(--mono); font-size: 12px; color: var(--chip); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px; }
+.member:nth-child(2) { margin-top: 50px; }
+
+/* =========================================================
+   PIE
+========================================================= */
+footer { background: var(--navy-2); padding: 70px 0 40px; border-top: 1px solid rgba(174,217,245,.1); }
+.foot { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 40px; align-items: start; }
+.foot .logo svg { height: 70px; }
+.foot p { color: var(--soft); font-size: 14px; margin-top: 16px; max-width: 320px; }
+.foot h4 { font-family: var(--mono); font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--sky); margin-bottom: 14px; font-weight: 700; }
+.foot ul { list-style: none; display: grid; gap: 8px; }
+.foot a:hover { color: var(--chip); }
+.socials { display: flex; gap: 10px; flex-wrap: wrap; }
+.socials a { padding: 10px 14px; border-radius: 10px; border: 1px solid rgba(174,217,245,.25); font-weight: 700; font-size: 14px; transition: border-color .2s, color .2s; }
+.socials a:hover { border-color: var(--chip); }
+.socials a.ig { display: inline-flex; align-items: center; gap: 8px; color: #fff; border: 0; padding: 11px 18px; border-radius: 999px;
+    background: linear-gradient(45deg, #FEDA75 0%, #FA7E1E 25%, #D62976 55%, #962FBF 80%, #4F5BD5 100%);
+    box-shadow: 0 6px 22px -6px rgba(214,41,118,.7); transition: transform .25s var(--ease), box-shadow .25s; }
+.socials a.ig:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 10px 28px -6px rgba(214,41,118,.9); }
+.socials a.ig svg { width: 18px; height: 18px; }
+.socials a.tt svg { width: 16px; height: 16px; }
+.socials a.tt { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; background: #000; color: #fff; border-color: #000; border-radius: 999px; box-shadow: -2px -2px 0 #25F4EE, 2px 2px 0 #FE2C55; }
+.sources { margin-top: 50px; padding-top: 24px; border-top: 1px solid rgba(174,217,245,.1); font-family: var(--mono); font-size: 11px; color: var(--soft); line-height: 1.8; }
+.sources a { text-decoration: underline; text-underline-offset: 2px; }
+
+/* Partículas */
+.spark { position: fixed; width: 8px; height: 8px; border-radius: 2px; pointer-events: none; z-index: 200; }
+
+/* Revelado */
+.rv { opacity: 0; translate: 0 28px; transition: opacity .8s ease, translate .8s var(--ease); }
+.rv.in { opacity: 1; translate: 0 0; }
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+@media (max-width: 980px) {
+    .menu { display: none; position: absolute; top: 72px; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--navy-2); padding: 8px 16px 20px; border-bottom: 1px solid rgba(174,217,245,.15); }
+    .menu.open { display: flex; }
+    .menu a { padding: 14px 0; font-size: 15px; }
+    .burger { display: flex; }
+    .top { background: rgba(20,26,48,.85); backdrop-filter: blur(10px); }
+    .hero .shade { background: linear-gradient(0deg, rgba(25,32,58,1) 0%, rgba(25,32,58,.86) 45%, rgba(25,32,58,.2) 75%, rgba(25,32,58,.4) 100%); }
+    .hero .photo { background-position: 70% 20%; }
+    .hero-text { justify-content: flex-end; padding-bottom: 80px; }
+    .meter { display: none; }
+    .hint { left: 16px; right: auto; top: 90px; bottom: auto; }
+    .problem-head, .zine-grid, .never-head { grid-template-columns: 1fr; }
+    .data { grid-template-columns: 1fr 1fr; }
+    .reels, .shop { grid-template-columns: 1fr 1fr; }
+    .cubes { grid-template-columns: 1fr 1fr; }
+    .fold-steps { grid-template-columns: 1fr 1fr; }
+    .team { grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+    .member:nth-child(2) { margin-top: 0; }
+    .member h3 { font-size: 18px; }
+    .member p { font-size: 14px; }
+    .foot { grid-template-columns: 1fr; }
+    .test-card { grid-template-columns: 1fr; text-align: center; }
+    .test-card .icebit { margin: 0 auto; }
+    .test-card .actions, .scale { justify-content: center; }
+    .test-card .lead { margin-left: auto; margin-right: auto; }
+}
+@media (max-width: 520px) { .shop { grid-template-columns: 1fr; } }
+@media (max-width: 600px) {
+    .data { grid-template-columns: 1fr; }
+    .stat:first-child { grid-column: auto; }
+    .stat { min-height: 0; }
+    .reel:nth-child(even) { transform: none; }
+    .reel:nth-child(even):hover { transform: translateY(-8px); }
+    .team { grid-template-columns: 1fr; gap: 34px; }
+    .member .portrait { aspect-ratio: 4 / 5; }
+    .cube { padding: 16px; border-radius: 18px; }
+    .actions .btn { width: 100%; }
+    .buddy { width: 72px; right: 10px; bottom: 10px; }
+    .buddy .say { right: 64px; bottom: 40px; max-width: 170px; font-size: 13px; }
+    .q-head img { width: 64px; }
+    .opt { font-size: 15px; padding: 14px; }
+    .spread { height: 380px; }
+}
+/* =========================================================
+   ANIMACIONES (After Effects · carpeta animaciones/)
+========================================================= */
+/* Intro del logo: solo la primera vez por sesión, se puede saltar */
+/* Intro: el logo se arma y luego la capa se cierra en círculo hacia el logo del menú */
+.intro { position: fixed; inset: 0; z-index: 200; background: radial-gradient(circle at 50% 45%, #1C2850, var(--navy-2) 70%); display: grid; place-items: center;
+    clip-path: circle(150% at var(--x, 50%) var(--y, 50%)); transition: clip-path .95s cubic-bezier(.7, 0, .2, 1); }
+.intro[hidden] { display: none; }
+.intro video { width: min(100%, 177.78vh); max-height: 100%; mix-blend-mode: screen; }
+.intro.out { clip-path: circle(0 at var(--x, 50%) var(--y, 50%)); pointer-events: none; }
+.top .logo.ping svg { animation: ping .7s var(--ease); }
+@keyframes ping { 0% { transform: scale(1); } 40% { transform: scale(1.35); filter: drop-shadow(0 0 14px var(--sky)); } 100% { transform: scale(1); } }
+.intro-on .hero-text > * { opacity: 0; transform: translateY(26px); }
+.hero-text > * { transition: opacity .8s var(--ease), transform .8s var(--ease); }
+.hero-text > :nth-child(2) { transition-delay: .1s; } .hero-text > :nth-child(3) { transition-delay: .2s; } .hero-text > :nth-child(4) { transition-delay: .3s; }
+
+/* Punto de quiebre: la animación estancado → conectado avanza con el scroll */
+.quiebre { padding: 0; height: 290vh; background: linear-gradient(180deg, var(--navy-2) 0%, #060D21 14%, #060D21 86%, var(--navy) 100%); }
+.qb-stick { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(10px, 2vh, 22px); padding: 80px 20px 40px; overflow: hidden; }
+.qb-stick .label { margin: 0; }
+.qb-stage { position: relative; width: min(1100px, 94vw, calc((100svh - 260px) * 16 / 9)); aspect-ratio: 16 / 9; }
+.qb-stage video { width: 100%; height: 100%; display: block; object-fit: cover;
+    -webkit-mask-image: radial-gradient(ellipse 72% 68% at 50% 50%, #000 55%, transparent 100%); mask-image: radial-gradient(ellipse 72% 68% at 50% 50%, #000 55%, transparent 100%); }
+.qb-caps { position: relative; height: 2.6em; width: min(720px, 92vw); font-family: var(--display); font-weight: 700; font-size: clamp(18px, 2.6vw, 30px); line-height: 1.2; text-align: center; }
+.qb-cap { position: absolute; inset: 0; opacity: 0; transform: translateY(14px); transition: opacity .5s, transform .6s var(--ease); }
+.qb-cap.on { opacity: 1; transform: none; }
+.qb-cap .ice { color: var(--sky); } .qb-cap .warm { color: var(--chip); }
+.qb-bar { width: min(320px, 70vw); height: 6px; border-radius: 6px; background: rgba(174,217,245,.15); overflow: hidden; }
+.qb-bar div { height: 100%; width: 0; border-radius: 6px; background: linear-gradient(90deg, var(--sky), var(--chip)); }
+.qb-hint { font-family: var(--mono); font-size: 12px; letter-spacing: 2px; color: var(--sky); opacity: .7; transition: opacity .4s; }
+@media (max-width: 760px) { .quiebre { height: 240vh; } }
+.intro .skip { position: absolute; right: 22px; bottom: 22px; font-family: var(--mono); font-size: 12px; letter-spacing: 1px; color: var(--sky); background: rgba(255,255,255,.06); border: 1px solid rgba(174,217,245,.3); border-radius: 999px; padding: 9px 16px; cursor: pointer; }
+.intro .skip:hover { color: var(--chip); border-color: var(--chip); }
+/* Cierre del footer: de ESTANCADO (hielo) a CONECTADO (circuito) y el logo */
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .rv { opacity: 1; translate: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- Intro del logo (animaciones/meltec_intro.mp4). Sale una vez por sesión (o siempre con ?intro) y al terminar se cierra hacia el logo del menú. -->
+<div class="intro" id="intro" aria-hidden="true" hidden>
+    <video muted playsinline preload="auto">
+        <source src="animaciones/meltec_intro.mp4" type="video/mp4">
+    </video>
+    <button class="skip" type="button">Saltar intro →</button>
+</div>
+<script>
+(() => {
+    const el = document.getElementById("intro");
+    let seen = null; try { seen = sessionStorage.getItem("meltecIntro"); sessionStorage.setItem("meltecIntro", "1"); } catch (e) {}
+    // Sale la primera vez que se abre la página en cada sesión (o siempre con ?intro en la dirección).
+    if (seen && !/[?&]intro\b/.test(location.search)) { el.remove(); return; }
+    const root = document.documentElement;
+    el.hidden = false; root.style.overflow = "hidden"; root.classList.add("intro-on");
+    const v = el.querySelector("video");
+    const done = () => {
+        if (el.classList.contains("out")) return;
+        // la capa se cierra hacia el logo del menú, y el logo "recibe" la animación
+        const logo = document.querySelector(".top .logo");
+        if (logo) { const r = logo.getBoundingClientRect(); el.style.setProperty("--x", (r.left + r.width / 2) + "px"); el.style.setProperty("--y", (r.top + r.height / 2) + "px"); }
+        el.classList.add("out"); root.style.overflow = "";
+        setTimeout(() => { root.classList.remove("intro-on"); if (logo) logo.classList.add("ping"); }, 650);
+        setTimeout(() => el.remove(), 1000);
+    };
+    v.addEventListener("ended", done);
+    v.addEventListener("error", done, true);
+    el.querySelector(".skip").addEventListener("click", done);
+    addEventListener("keydown", (e) => { if (e.key === "Escape") done(); });
+    v.play().catch(done);
+    setTimeout(done, 7000);                                   // nunca más de 7 s
+    setTimeout(() => { if (v.currentTime < 0.1) done(); }, 2500); // si no arrancó (conexión lenta), no hacer esperar
+})();
+</script>
+
+<!-- Logo oficial MELTEC (SVG enviado), en currentColor para usarlo en cualquier color -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="logo" viewBox="0 0 675.18 744.04" fill="currentColor">
+        <polygon points="159.42 533.59 151.34 548.59 143.29 522.98 128.18 513 112.5 502.63 102.61 529.66 84.46 484.1 55.65 465.06 55.77 0 340.8 179.75 340.62 352.41 255.91 291.42 229.23 273.01 227.96 581.01 159.42 533.59"/>
+        <circle cx="604.27" cy="308.44" r="5.97"/><circle cx="592.09" cy="393.94" r="5.93"/><circle cx="597.23" cy="200.41" r="5.9"/><circle cx="551.23" cy="209.31" r="5.83"/><circle cx="500.88" cy="393.88" r="5.89"/><circle cx="500.91" cy="145.95" r="5.82"/><circle cx="408.94" cy="215.79" r="5.88"/>
+        <path d="M638.93,0l-285.02,179.75.23,172.67,15.68-11.51.03-103.19,23.36-16.63c-2.56-9.16,1.91-18.46,10.04-21.44,9.06-3.32,19.05,1.6,21.51,11.09,1.81,6.98-.06,13.69-5.28,18.06-5.09,4.26-12.38,5.23-19.09,1.76l-18.97,13.17-.03,88.69,33.12-24.3.18-35,50.15-33.45c2.99-1.99,4.37-4.34,4.37-8.01l.05-67.25,16.48-11.44c-2.91-7.850-.5-15.87,4.91-20.22,6.25-5.03,14.58-4.48,20.18-.13,6.01,4.66,8.07,12.19,5.44,19.49-3.4,9.43-13.67,13.74-22.6,8.94l-12.64,10.23-.04,71.43-54.77,36.84.21,20.39,39.03-26.93.78,19.12,37.02-25.05.19-30.07,32.16-22.29c-3.05-10.94,3.71-21.37,13.73-22.27,10.81-.97,18.82,6.97,18.26,17.98-.34,6.67-4.01,11.59-8.72,14.39-5.51,3.27-11.62.94-16.67-.25l-27.14,18.34-.25,30.15-49.04,33.43.19,33.19,78.77-51.89,45.47-30.47.18-41.1c-7.36-3.92-10.48-11-9.29-18.73,1.09-7.09,6.6-13.43,15.45-13.97,9.54-.58,16.1,6.87,17.1,14.62,1.08,8.36-3.17,15.83-11.86,18.53l.03,47.03-28.12,18.98-108.01,70.94.07,123.38,28.77-18.52.13-48.9c-6.48-3-9.89-8.71-10.18-15.04-.29-6.31,2.86-12.42,9.05-15.67,8.44-4.43,19.26-.15,22.45,8.38,3.3,8.82,0,18.8-9.77,22.35l.05,54.8-40.58,26.8.15,89.81,69.44-47.42.15-182.79,53.33-36.9c-2.96-9.65,2.1-19.36,11.29-22.13,8.88-2.68,18.54,3.17,20.43,12.91,1.36,7.04-.98,13.51-6.36,17.63-4.97,3.81-12.07,4.43-18.7.91l-48.5,33.88-.05,112.83,38.72-26.22-.11-34.08c-9.54-4.28-12.77-15.52-8.09-24.06,4.36-7.96,15.43-11.12,23.3-5.83,5.88,3.95,8.42,10.18,7.45,16.51-.92,6-4.34,11.39-11.02,13.53v39.99s-50.2,34.54-50.2,34.54l.29,41.46,91.85-60.7L638.93,0Z"/>
+        <path d="M613.2,725.74l61.9.31.08,17.99-73.97-.33c-10.88-.05-20.48-9.72-20.45-20.3l.1-37.78c.03-10.82,9.41-20.52,20.3-20.56l74.01-.28-.12,17.99-60.14-.09c-6.94-.01-12.16,5.23-12.2,12.08l-.1,19.47c-.03,5.58,3.81,11.47,10.59,11.51Z"/>
+        <rect x="474.9" y="664.53" width="82.57" height="18.32"/>
+        <rect x="507.18" y="693.6" width="18.03" height="82.5" transform="translate(-218.7168 1250.9475) rotate(-89.9927)"/>
+        <rect x="474.94" y="695.44" width="82.53" height="17.47"/>
+        <polygon points="412.73 743.57 390.08 743.78 390.07 682.64 359.39 682.55 359.31 664.67 443.73 664.6 444 682.49 412.71 682.73 412.73 743.57"/>
+        <rect x="153.47" y="664.54" width="81.03" height="18.34"/>
+        <rect x="153.45" y="725.82" width="81.06" height="18.03"/>
+        <rect x="185.25" y="663.65" width="17.47" height="81.04" transform="translate(-510.23 897.98) rotate(-89.99)"/>
+        <path d="M89.08,739.72l-.6-46.77-32.35,38.24-32.14-38.12-.35,46.6H0s0-79.07,0-79.07h23.85s32.06,38.39,32.06,38.39l32.32-38.36h23.89s0,79.03,0,79.03l-23.04.06Z"/>
+        <polygon points="347.34 725.81 347.35 743.82 271.52 743.8 271.54 664.71 294.08 664.72 294.3 725.76 347.34 725.81"/>
+    </symbol>
+    <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10.5-6.5a1 1 0 0 0 0-1.8L9.5 4.6A1 1 0 0 0 8 5.5z"/></symbol>
+</svg>
+
+<header class="top" id="top">
+    <div class="wrap">
+        <a class="logo" href="#inicio" aria-label="MELTEC, ir al inicio"><svg viewBox="0 0 675.18 744.04"><use href="#logo"/></svg></a>
+        <nav class="menu" id="menu" aria-label="Principal">
+            <a href="#problema">El problema</a>
+            <a href="#videos">Videos</a>
+            <a href="#test">El test</a>
+            <a href="#nunca">Nunca dije</a>
+            <a href="#fanzine">Fanzine</a>
+            <a href="#merch">Merch</a>
+            <a href="#equipo">Equipo</a>
+        </nav>
+        <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    </div>
+</header>
+
+<main>
+
+<!-- =====================================================
+     1. INICIO
+====================================================== -->
+<section class="hero" id="inicio" data-buddy="sorprendido|¡Estoy congelado! Pasa el dedo por la foto 🧊">
+    <div class="photo" role="img" aria-label="El equipo de MELTEC con uniformes escolares, junto a un escritorio lleno de libros"></div>
+    <div class="tint"></div>
+    <canvas id="frost" aria-hidden="true"></canvas>
+    <div class="shade"></div>
+    <div class="wrap">
+        <div class="hero-text">
+            <p class="label">MELTEC · Congelados <span class="deg" id="heroDeg">−10°</span></p>
+            <h1><span class="ln ice">¿Aprendes?</span><span class="ln o">o solo</span><span class="ln warm">¿pasas el año?</span></h1>
+            <p class="lead">En Chía sacamos buenos puntajes. Pero aprender no es lo mismo que aprobar. Somos tres jóvenes que queremos descongelar la forma en que vivimos la educación.</p>
+            <div class="actions">
+                <button class="btn hot" type="button" data-open-test>Haz el test</button>
+                <a class="btn cold" href="#videos">Ver los videos</a>
+            </div>
+        </div>
+    </div>
+    <div class="hint" id="hint"><span class="dot"></span>Pasa el dedo para descongelar</div>
+    <div class="meter" aria-hidden="true"><span>HIELO DERRETIDO</span><div class="bar"><div class="fill" id="meterFill"></div></div><span id="meterPct">0%</span></div>
+</section>
+
+<!-- =====================================================
+     2. LO QUE CONGELAMOS
+====================================================== -->
+<section class="problem" id="problema" data-buddy="pensando|Buenos puntajes… ¿pero estamos aprendiendo? 🤔">
+    <div class="wrap">
+        <div class="problem-head">
+            <div class="rv">
+                <p class="label">01 · Lo que congelamos <span class="deg">−6°</span></p>
+                <h2>Los números dicen que vamos bien. <span class="ice">¿Y lo que sentimos?</span></h2>
+            </div>
+            <p class="lead rv">"Congelar" es detener la imagen para verla con calma. Cuando congelamos la educación de hoy aparece algo raro: aprobamos, pero muchas veces no sabemos para qué.</p>
+        </div>
+
+        <div class="data">
+            <article class="stat rv">
+                <div class="num" data-count="290">0</div>
+                <p>puntos promedio en las pruebas Saber 11 en los colegios oficiales de Chía (2025): el mejor resultado de Cundinamarca.</p>
+                <cite><a href="https://extrategiamedios.com/chia-alcanza-el-primer-lugar-en-educacion-en-cundinamarca-segun-resultados-del-icfes-2025/" target="_blank" rel="noopener">Extrategia Medios · Alcaldía de Chía</a></cite>
+            </article>
+            <article class="stat rv">
+                <div class="num" data-count="59" data-suffix="%">0</div>
+                <p>de los jóvenes en Colombia trabaja en algo que no tiene que ver con lo que estudió.</p>
+                <cite><a href="https://www.noticiascaracol.com/economia/el-59-de-los-jovenes-en-colombia-trabaja-en-lo-que-no-estudio-revela-encuesta" target="_blank" rel="noopener">Fexe 2024 · Noticias Caracol</a></cite>
+            </article>
+            <article class="stat rv">
+                <div class="num" data-count="16" data-suffix="%">0</div>
+                <p>de quienes dejan de estudiar dicen que les faltó motivación o apoyo emocional.</p>
+                <cite><a href="https://www.elcolombiano.com/colombia/jovenes-dejan-de-estudiar-por-trabajar-y-por-poca-plata-CK24593515" target="_blank" rel="noopener">Fexe · El Colombiano</a></cite>
+            </article>
+            <article class="stat rv">
+                <div class="num" data-count="28.9" data-suffix="%" data-dec="1">0</div>
+                <p>de los habitantes del campo en Colombia tiene conexión a internet. Aprender en línea no es igual para todos.</p>
+                <cite><a href="https://mintic.gov.co/micrositios/PlanConectividadDigital/870/articles-399431_recurso_1.pdf" target="_blank" rel="noopener">MinTIC, 2023</a></cite>
+            </article>
+            <article class="stat rv">
+                <div class="num" data-count="83" data-suffix="%">0</div>
+                <p>de los jóvenes cree que la educación es útil… pero ese número viene bajando.</p>
+                <cite><a href="https://www.portafolio.co/innovacion/asi-ven-los-jovenes-la-educacion-de-colombia-fundacion-empresarios-por-la-educacion-605764" target="_blank" rel="noopener">Fexe 2024 · Portafolio</a></cite>
+            </article>
+        </div>
+
+        <div class="verdict rv" aria-label="Aprobar no es lo mismo que aprender">
+            <span class="a">Aprobar</span><span class="neq">≠</span><span>Aprender</span>
+        </div>
+    </div>
+</section>
+
+<!-- =====================================================
+     PUNTO DE QUIEBRE (animaciones/bumper_A3_hielo_a_circuito)
+     La animación avanza y retrocede con el scroll: de −6° a 2°.
+====================================================== -->
+<section class="quiebre" id="quiebre" data-buddy="sorprendido|Sigue bajando… ¡me estoy descongelando! 🔥" aria-label="De estancado a conectado">
+    <div class="qb-stick">
+        <p class="label">Punto de quiebre <span class="deg" id="qbDeg">−6°</span></p>
+        <div class="qb-stage">
+            <video id="qbVid" muted playsinline preload="none" aria-label="La palabra estancado, congelada, se convierte en conectado y aparece el logo de MELTEC"></video>
+        </div>
+        <div class="qb-caps">
+            <p class="qb-cap on">Aprender solo para pasar el año te deja <span class="ice">estancado</span>.</p>
+            <p class="qb-cap">Pero cuando entiendes para qué aprendes…</p>
+            <p class="qb-cap">…todo se <span class="warm">conecta</span>.</p>
+        </div>
+        <div class="qb-bar"><div id="qbFill"></div></div>
+        <p class="qb-hint" id="qbHint">Sigue bajando ↓</p>
+    </div>
+</section>
+
+<!-- =====================================================
+     3. VIDEOS (se llenan desde CONFIG.videos)
+====================================================== -->
+<section id="videos" data-buddy="feliz|¡Esto lo hicimos nosotros! Dale play 🎬">
+    <div class="wrap">
+        <div class="videos-head">
+            <div class="rv">
+                <p class="label">02 · El impulso <span class="deg">2°</span></p>
+                <h2>Videos para <span class="warm">descongelar</span></h2>
+            </div>
+            <p class="lead rv" style="max-width:420px">Cortos, reels y TikToks sobre cómo aprendemos de verdad. Tócalos para verlos.</p>
+        </div>
+        <div class="reels" id="reels"></div>
+        <div class="follow rv" id="follow"></div>
+    </div>
+</section>
+
+<!-- =====================================================
+     4. EL TEST
+====================================================== -->
+<section class="test" id="test" data-buddy="sorprendido|¿Qué tan congelada está tu forma de aprender? 👀">
+    <div class="wrap">
+        <div class="test-card rv">
+            <img class="icebit" src="img/icebit/icebit.png" alt="Icebit, la mascota de MELTEC">
+            <div>
+                <p class="label">03 · El test <span class="deg">6°</span></p>
+                <h2>¿Qué tan <span class="ice">congelada</span> está tu forma de aprender?</h2>
+                <p class="lead">Seis preguntas sobre cómo estudias. No hay respuestas buenas ni malas, y no es una nota: es una foto de cómo vives el aprendizaje hoy.</p>
+                <div class="actions"><button class="btn hot" type="button" data-open-test>Empezar el test</button></div>
+                <div class="scale"><span>−10° Congelado</span><span>0° Escarchado</span><span>12° Derritiéndose</span><span>25° En movimiento</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- =====================================================
+     5. LO QUE NUNCA DIJE EN CLASE
+====================================================== -->
+<section id="nunca" data-buddy="pensando|Toca un cubo para derretirlo 🧊">
+    <div class="wrap">
+        <div class="never-head">
+            <div class="rv">
+                <p class="label">04 · Lo que nunca dije en clase <span class="deg">10°</span></p>
+                <h2>Lo que se queda <span class="ice">congelado</span> en el salón</h2>
+            </div>
+            <p class="lead rv" style="max-width:440px">Cosas que pensamos y no decimos. Toca un cubo para derretirlo y escribe la tuya: es anónima, y las mejores irán al fanzine.</p>
+        </div>
+        <div class="cubes" id="cubes">
+            <!-- JavaScript dibuja los cubos -->
+        </div>
+    </div>
+</section>
+
+<!-- =====================================================
+     6. FANZINE
+====================================================== -->
+<section class="zine" id="fanzine" data-buddy="feliz|¡Tu aporte puede salir impreso! ✂️">
+    <div class="wrap">
+        <div class="zine-grid">
+            <div class="rv">
+                <p class="label">05 · Fanzine de la comunidad <span class="deg hot">15°</span></p>
+                <h2>Un fanzine hecho <span class="ice">entre todos</span></h2>
+                <p class="lead" style="margin-top:18px">Textos, dibujos, fotos y frases de quienes viven la educación en Chía. Lo armamos juntos, lo descargas y lo imprimes en una sola hoja.</p>
+                <ol class="steps">
+                    <li><div><b>Aporta</b><span>Manda un texto, un dibujo, una foto o lo que nunca dijiste en clase.</span></div></li>
+                    <li><div><b>Lo armamos</b><span>El equipo revisa los aportes y arma cada edición.</span></div></li>
+                    <li><div><b>Descárgalo e imprímelo</b><span>Una hoja, unos dobleces y tienes tu fanzine en físico.</span></div></li>
+                </ol>
+                <div class="actions">
+                    <a class="btn dark" id="zineSend" href="#" target="_blank" rel="noopener">Enviar mi aporte</a>
+                    <a class="btn cold" id="zinePdf" href="#" download>Descargar edición #1</a>
+                </div>
+                <small class="note" id="zineNote"></small>
+            </div>
+            <div class="spread rv" aria-hidden="true">
+                <div class="page p1"><span class="tape"></span><div class="h">¿Aprendes o pasas?</div><div class="img"></div><div class="scribble">Lo que nunca dije en clase: "me da pena preguntar"…</div></div>
+                <div class="page p2"><div class="h">Congelados</div><div class="scribble">Edición #1 · Chía<br>Hecho por la comunidad MELTEC</div><div class="img" style="background-position: 70% 30%"></div><span class="stamp">#1</span></div>
+                <div class="page p3"><span class="tape"></span><div class="h">Descongélate</div><div class="img"></div></div>
+            </div>
+        </div>
+
+        <div class="fold rv">
+            <h3>Cómo armar tu fanzine con una hoja</h3>
+            <div class="fold-steps">
+                <div class="fold-step">
+                    <svg viewBox="0 0 160 110"><rect class="sheet" x="10" y="15" width="140" height="80"/><path class="line" d="M45 15V95M80 15V95M115 15V95M10 55H150"/></svg>
+                    <b>1. Imprime</b><span>Una hoja tamaño carta, horizontal.</span>
+                </div>
+                <div class="fold-step">
+                    <svg viewBox="0 0 160 110"><rect class="sheet" x="10" y="15" width="140" height="40"/><rect class="sheet move" x="10" y="55" width="140" height="40" style="--to: scaleY(-1) translateY(80px)"/></svg>
+                    <b>2. Dobla a lo largo</b><span>Por la mitad, de arriba abajo.</span>
+                </div>
+                <div class="fold-step">
+                    <svg viewBox="0 0 160 110"><rect class="sheet" x="10" y="15" width="140" height="80"/><path class="line" d="M10 55H150"/><path class="cut" d="M45 55H115"/></svg>
+                    <b>3. Corta el centro</b><span>Solo la línea roja, en el doblez.</span>
+                </div>
+                <div class="fold-step">
+                    <svg viewBox="0 0 160 110"><rect class="sheet" x="40" y="15" width="35" height="80"/><rect class="sheet move" x="75" y="15" width="35" height="80" style="--to: translateX(-12px) skewY(-6deg)"/><path class="line" d="M75 15V95"/></svg>
+                    <b>4. Arma el librito</b><span>Empuja hacia el centro y dobla: 8 páginas.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- =====================================================
+     7. MERCH  (productos en CONFIG.merch; fotos en img/merch/, diseño en merch/diseno/escena-producto.html)
+====================================================== -->
+<section id="merch" data-buddy="normal|Llévate un pedazo de MELTEC 😎">
+    <div class="wrap">
+        <div class="merch-head">
+            <div class="rv">
+                <p class="label">06 · Merch <span class="deg hot">19°</span></p>
+                <h2>Lleva el mensaje <span class="warm">contigo</span></h2>
+            </div>
+            <p class="lead rv" style="max-width:420px" id="merchLead">Cada compra ayuda a que el proyecto siga. Muy pronto podrás hacer tu pedido desde aquí.</p>
+        </div>
+        <div class="shop" id="shop">
+            <!-- JavaScript dibuja los productos desde CONFIG.merch -->
+        </div>
+    </div>
+</section>
+
+<!-- =====================================================
+     8. EQUIPO
+====================================================== -->
+<section id="equipo" data-buddy="feliz|Ellos me descongelaron 💛">
+    <div class="wrap">
+        <div class="team-head rv">
+            <p class="label">07 · Quiénes somos <span class="deg hot">25°</span></p>
+            <h2>Tres jóvenes de Chía <span class="warm">descongelándose</span></h2>
+            <p class="lead" style="margin-top:18px">No somos expertos en educación. Somos estudiantes que nos preguntamos si estábamos aprendiendo o solo pasando el año.</p>
+        </div>
+        <div class="team">
+            <article class="member rv">
+                <div class="portrait"><img src="img/equipo/anuard.jpg" alt="Anuard, de MELTEC, con gafas y luz azul y naranja" loading="lazy"></div>
+                <p class="role">Director creativo y de contenidos</p>
+                <h3>Anuard</h3>
+                <p>Convierte las ideas en cortos y reels.</p>
+            </article>
+            <article class="member rv">
+                <div class="portrait"><img src="img/equipo/carlos.jpg" alt="Carlos, de MELTEC, con gafas oscuras y luz azul y naranja" loading="lazy"></div>
+                <p class="role">Director de proyecto y desarrollo digital</p>
+                <h3>Carlos</h3>
+                <p>Coordina el proyecto y lo lleva al mundo digital.</p>
+            </article>
+            <article class="member rv">
+                <div class="portrait"><img src="img/equipo/carla.jpg" alt="Carla, de MELTEC, sonriendo con luz azul y naranja" loading="lazy"></div>
+                <p class="role">Creadora de contenido y gestora de redes sociales</p>
+                <h3>Carla</h3>
+                <p>Hace que el mensaje llegue a la comunidad.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <div class="wrap">
+        <div class="foot">
+            <div>
+                <a class="logo" href="#inicio" aria-label="MELTEC"><svg viewBox="0 0 675.18 744.04"><use href="#logo"/></svg></a>
+                <p>MELTEC · Congelados. Un proyecto de jóvenes de Chía para impulsar una educación con sentido.</p>
+            </div>
+            <div>
+                <h4>Explora</h4>
+                <ul><li><a href="#problema">El problema</a></li><li><a href="#videos">Videos</a></li><li><a href="#test">El test</a></li><li><a href="#nunca">Nunca dije</a></li><li><a href="#fanzine">Fanzine</a></li><li><a href="#merch">Merch</a></li><li><a href="#equipo">Equipo</a></li></ul>
+            </div>
+            <div>
+                <h4>Síguenos</h4>
+                <div class="socials" id="socials"></div>
+            </div>
+        </div>
+        <div class="sources">
+            Fuentes de los datos:
+            <a href="https://extrategiamedios.com/chia-alcanza-el-primer-lugar-en-educacion-en-cundinamarca-segun-resultados-del-icfes-2025/" target="_blank" rel="noopener">Saber 11 Chía 2025</a> ·
+            <a href="https://www.noticiascaracol.com/economia/el-59-de-los-jovenes-en-colombia-trabaja-en-lo-que-no-estudio-revela-encuesta" target="_blank" rel="noopener">Encuesta Fexe 2024 (59%)</a> ·
+            <a href="https://www.elcolombiano.com/colombia/jovenes-dejan-de-estudiar-por-trabajar-y-por-poca-plata-CK24593515" target="_blank" rel="noopener">Fexe (16%)</a> ·
+            <a href="https://www.portafolio.co/innovacion/asi-ven-los-jovenes-la-educacion-de-colombia-fundacion-empresarios-por-la-educacion-605764" target="_blank" rel="noopener">Fexe 2024 (83%)</a> ·
+            <a href="https://mintic.gov.co/micrositios/PlanConectividadDigital/870/articles-399431_recurso_1.pdf" target="_blank" rel="noopener">MinTIC 2023 (28,9%)</a>
+            <br>© 2026 MELTEC
+        </div>
+    </div>
+</footer>
+
+<!-- Icebit acompañante -->
+<div class="buddy" id="buddy">
+    <div class="say" id="say" role="status">¡Estoy congelado! Pasa el dedo por la foto 🧊</div>
+    <div class="poses" id="poses" title="Icebit">
+        <img src="img/icebit/icebit-sorprendido.png" alt="" data-pose="sorprendido" class="on">
+        <img src="img/icebit/icebit-pensando.png" alt="" data-pose="pensando">
+        <img src="img/icebit/icebit-feliz.png" alt="" data-pose="feliz">
+        <img src="img/icebit/icebit.png" alt="" data-pose="normal">
+    </div>
+</div>
+
+<!-- Test a pantalla completa -->
+<div class="quiz" id="quiz" role="dialog" aria-modal="true" aria-label="Test: qué tan congelada está tu forma de aprender" aria-hidden="true">
+    <div class="q-top">
+        <button class="q-close" id="qClose" type="button" aria-label="Cerrar el test">×</button>
+        <div class="q-bar"><div class="q-fill" id="qFill"></div></div>
+        <span class="q-temp" id="qTemp">−10°</span>
+    </div>
+    <div class="q-body" id="qBody"></div>
+    <div class="q-foot"><div class="in"><span class="hint2" id="qHint"></span><button class="btn hot" id="qNext" type="button" disabled>Siguiente</button></div></div>
+</div>
+
+<!-- Escribir "lo que nunca dije en clase" -->
+<div class="modal" id="modal" aria-hidden="true">
+    <form id="cubeForm">
+        <h3>Lo que nunca dije en clase</h3>
+        <p>Es anónimo. Se queda congelado en un cubo hasta que alguien lo derrita.</p>
+        <textarea id="cubeText" maxlength="140" required placeholder="Ej: me da pena preguntar cuando no entiendo…" aria-label="Lo que nunca dijiste en clase"></textarea>
+        <div class="row">
+            <span class="count" id="cubeCount">0 / 140</span>
+            <div style="display:flex;gap:10px"><button class="btn cold" type="button" id="cubeCancel">Cancelar</button><button class="btn hot" type="submit">Congelar</button></div>
+        </div>
+    </form>
+</div>
+
+<script>
+/* =========================================================
+   CONFIG — EDITA AQUÍ
+   Deja una URL vacía ("") si todavía no la tienes: la página
+   mostrará "Próximamente" en vez de un enlace roto.
+========================================================= */
+const CONFIG = {
+    redes: {
+        TikTok: "https://www.tiktok.com/@meltec_edu",
+        Instagram: "https://www.instagram.com/somos_meltec/"
+    },
+    /* Videos: título, plataforma, enlace directo, portada (img/videos/), etiqueta corta
+       y tipo ("video" o "post"). Las portadas son cuadros sacados de cada video. */
+    videos: [
+        { titulo: "Cuando estudias un día antes… y lo pierdes", tag: "A última hora 🥲", red: "TIKTOK", tipo: "video", gancho: ["Un día", "antes"], pose: "sorprendido",
+          url: "https://www.tiktok.com/@meltec_edu/video/7706227551038967048", portada: "img/videos/portada-1-un-dia-antes.jpg" },
+        { titulo: "Cuando no viene la profe", tag: "#cuandonovienelaprofe", red: "TIKTOK", tipo: "video", gancho: ["¿Y la", "profe?"], ganchoArriba: true, pose: "feliz",
+          url: "https://www.tiktok.com/@meltec_edu/video/7699512033947208981", portada: "img/videos/portada-2-no-vino-la-profe.jpg" },
+        { titulo: "¿Estudias horas y al otro día no recuerdas nada?", tag: "#descongélate 🧊", red: "INSTAGRAM", tipo: "video", gancho: ["¿Y lo que", "estudié?"], pose: "pensando",
+          url: "https://www.instagram.com/somos_meltec/reel/Df3TOtVt0r0/", portada: "img/videos/portada-3-tips-estudio.jpg" },
+        { titulo: "3 prioridades para organizar tu rutina de estudio", tag: "#TipsDeEstudio", red: "INSTAGRAM", tipo: "post", pose: "",
+          url: "https://www.instagram.com/somos_meltec/p/Df3RTH7n5BJ/", portada: "img/videos/portada-4-3-prioridades.jpg" }
+    ],
+    /* Número de WhatsApp para pedir merch, con código de país, sin + ni espacios. Ej: "573001234567" */
+    whatsapp: "",
+    merch: [
+        { nombre: "Camisetas MELTEC", desc: "Dos diseños: “Cambia el chip” y “Sal del modo automático”, con el logo al frente. Para llevar el mensaje puesto al colegio y recordarte que aprender no es repetir de memoria.", precio: "", foto: "img/merch/camisetas.jpg" },
+        { nombre: "Calendario de escritorio 2027", desc: "Sirve para ver todo el mes de un vistazo y anotar entregas, evaluaciones y metas, así nada te toma por sorpresa ni estudias a última hora.", precio: "", foto: "img/merch/calendario.jpg" },
+        { nombre: "Planificador semanal 2027", desc: "Sirve para repartir tus tareas y ratos de estudio por días, poner prioridades y crear una rutina que puedas cumplir.", precio: "", foto: "img/merch/planificador.jpg" },
+        { nombre: "Lanyard MELTEC", desc: "Sirve para llevar el carné del colegio, las llaves o tu USB siempre a la mano, con broche que se suelta. Dos diseños: azul hielo y blanco con el logo.", precio: "", foto: "img/merch/lanyard.jpg" }
+    ],
+    fanzine: {
+        formulario: "",                      // enlace del formulario (Tally, Google Forms…)
+        pdf: "fanzine/edicion-01.html"       // la edición imprimible; también puede ser un PDF: "fanzine/meltec-fanzine-01.pdf"
+    }
+};
+
+/* Ejemplos de "Lo que nunca dije en clase" (marcados como ejemplo hasta tener reales) */
+const NEVER = [
+    "Memoricé todo para el examen y al otro día no me acordaba de nada.",
+    "Me da pena preguntar porque siento que soy el único que no entendió.",
+    "Aprendí más con un tutorial de YouTube que en todo el periodo.",
+    "Pasé el año, pero no sé si aprendí.",
+    "Me gustaría que alguna vez me preguntaran qué quiero aprender.",
+    "Copio la tarea no porque sea vago, sino porque no le encuentro sentido.",
+    "En mi casa la señal no siempre alcanza para las clases en línea."
+];
+
+/* Test: 6 preguntas sobre cómo aprendes. Cada opción vale de 0 (congelado) a 3 (en movimiento) */
+const QUESTIONS = [
+    { q: "Cuando estudias para un examen, normalmente…", o: [
+        "Memorizo la noche anterior y después se me olvida.",
+        "Repito lo del cuaderno hasta que me lo sé.",
+        "Intento entender, aunque a veces me pierdo.",
+        "Lo relaciono con cosas que ya sé o que me interesan."] },
+    { q: "Cuando no entiendes algo en clase…", o: [
+        "Me quedo en silencio y lo dejo así.",
+        "Le copio a un compañero.",
+        "Lo busco después en internet o en videos.",
+        "Pregunto en el momento, aunque me dé pena."] },
+    { q: "Siendo sincero contigo mismo, ¿para qué estudias?", o: [
+        "Para pasar el año y ya.",
+        "Porque toca o porque en mi casa lo esperan.",
+        "Para conseguir un buen trabajo más adelante.",
+        "Porque me gusta aprender cosas nuevas."] },
+    { q: "Fuera del colegio, ¿aprendes cosas por tu cuenta?", o: [
+        "Casi nunca.",
+        "Solo si es para una tarea.",
+        "A veces, con videos o tutoriales.",
+        "Siempre estoy aprendiendo algo que me interesa."] },
+    { q: "Cuando te devuelven una evaluación…", o: [
+        "Miro la nota y no vuelvo a pensar en el tema.",
+        "Me alegro o me frustro según la nota.",
+        "Reviso en qué me equivoqué.",
+        "Pienso cómo usar lo que aprendí."] },
+    { q: "Si pudieras cambiar algo de tus clases, sería…", o: [
+        "Nada, me da igual.",
+        "Que fueran más cortas.",
+        "Que fueran más prácticas.",
+        "Poder proponer proyectos sobre lo que me interesa."] }
+];
+
+const LEVELS = [
+    { max: 4, name: "Congelado", deg: "−10°", color: "var(--sky)", pose: "sorprendido",
+      text: "Ahora mismo estudiar se siente como algo que toca pasar, no como algo tuyo. No es tu culpa: muchas veces el sistema nos enseña a aprobar, no a aprender.",
+      tip: "Elige un tema de clase que te dé un poquito de curiosidad y busca un video de 5 minutos sobre él. Solo uno." },
+    { max: 9, name: "Escarchado", deg: "0°", color: "var(--cyan)", pose: "pensando",
+      text: "Cumples, pero en piloto automático. Hay momentos en que algo te engancha: ahí está la grieta por donde entra el calor.",
+      tip: "La próxima vez que no entiendas algo, pregunta en el momento. Casi siempre alguien más tenía la misma duda." },
+    { max: 14, name: "Derritiéndose", deg: "12°", color: "var(--chip)", pose: "normal",
+      text: "Ya buscas entender y no solo memorizar. Vas en movimiento, aunque el ritmo del salón a veces te vuelva a frenar.",
+      tip: "Enséñale a alguien algo que aprendiste esta semana. Explicar es la mejor forma de aprender de verdad." },
+    { max: 18, name: "En movimiento", deg: "25°", color: "var(--ember)", pose: "feliz",
+      text: "Aprendes porque quieres, dentro y fuera del colegio. Ese calor contagia: tu forma de aprender puede descongelar a otros.",
+      tip: "Comparte en el fanzine cómo aprendes tú. Tu experiencia puede ser el impulso de alguien más." }
+];
+
+/* =========================================================
+   UTILIDADES
+========================================================= */
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const store = (() => { try { localStorage.setItem("_m", "1"); localStorage.removeItem("_m"); return localStorage; } catch (e) { const m = {}; return { getItem: (k) => (k in m ? m[k] : null), setItem: (k, v) => { m[k] = String(v); } }; } })();
+const readJSON = (k, f) => { try { return JSON.parse(store.getItem(k)) ?? f; } catch (e) { return f; } };
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+function sparks(el, colors) {
+    if (reduce || !el) return;
+    const pal = colors || ["#3CB1E5", "#AED9F5", "#FFC93C", "#FF8A3D"];
+    const r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    for (let i = 0; i < 24; i++) {
+        const p = document.createElement("span"); p.className = "spark";
+        p.style.left = cx + "px"; p.style.top = cy + "px"; p.style.background = pal[i % pal.length];
+        document.body.appendChild(p);
+        const a = Math.random() * Math.PI * 2, d = 60 + Math.random() * 130;
+        p.animate([{ transform: "translate(-50%,-50%)", opacity: 1 }, { transform: `translate(calc(-50% + ${Math.cos(a) * d}px), calc(-50% + ${Math.sin(a) * d + 90}px)) rotate(300deg)`, opacity: 0 }], { duration: 900 + Math.random() * 500, easing: "cubic-bezier(.22,1,.36,1)" }).onfinish = () => p.remove();
+    }
+}
+
+/* =========================================================
+   NAVEGACIÓN
+========================================================= */
+const topBar = document.getElementById("top");
+const menu = document.getElementById("menu");
+const burger = document.getElementById("burger");
+burger.addEventListener("click", () => { const o = menu.classList.toggle("open"); burger.setAttribute("aria-expanded", o); });
+menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => { menu.classList.remove("open"); burger.setAttribute("aria-expanded", "false"); }));
+addEventListener("scroll", () => topBar.classList.toggle("solid", scrollY > 40), { passive: true });
+
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .15 });
+document.querySelectorAll(".rv").forEach((el, i) => { el.style.transitionDelay = `${(i % 4) * 80}ms`; io.observe(el); });
+
+/* =========================================================
+   ICEBIT ACOMPAÑANTE
+========================================================= */
+const say = document.getElementById("say");
+const poseImgs = document.querySelectorAll("#poses img");
+let sayTimer;
+function buddy(pose, text) {
+    poseImgs.forEach((p) => { const on = p.dataset.pose === pose; if (on && !p.classList.contains("on")) { p.classList.remove("hop"); void p.offsetWidth; p.classList.add("hop"); } p.classList.toggle("on", on); });
+    if (text && say.textContent !== text) { say.textContent = text; }
+    say.classList.remove("hide");
+    clearTimeout(sayTimer);
+    sayTimer = setTimeout(() => say.classList.add("hide"), matchMedia("(max-width: 760px)").matches ? 4000 : 6000);
+}
+document.getElementById("poses").addEventListener("click", () => { say.classList.toggle("hide"); });
+let heroThawed = false;
+const sectionIo = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    if (e.target.id === "inicio" && heroThawed) return;
+    const [pose, text] = e.target.dataset.buddy.split("|");
+    buddy(pose, text);
+    menu.querySelectorAll("a").forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
+}), { rootMargin: "-45% 0px -50% 0px" });
+document.querySelectorAll("[data-buddy]").forEach((s) => sectionIo.observe(s));
+
+/* =========================================================
+   1. INICIO — hielo sobre la foto
+========================================================= */
+const hero = document.getElementById("inicio");
+const canvas = document.getElementById("frost");
+const ctx = canvas.getContext("2d", { willReadFrequently: true });
+const photo = new Image();
+photo.src = "img/equipo/grupo.jpg";
+let W = 0, H = 0, last = null, lastCheck = 0;
+const dpr = Math.min(devicePixelRatio || 1, 2);
+
+function drawCover(img, fx, fy) {
+    const r = Math.max(W / img.width, H / img.height), w = img.width * r, h = img.height * r;
+    ctx.drawImage(img, (W - w) * fx, (H - h) * fy, w, h);
+}
+function crystal(x, y, len, ang, depth) {
+    if (!depth || len < 6) return;
+    const x2 = x + Math.cos(ang) * len, y2 = y + Math.sin(ang) * len;
+    ctx.lineWidth = depth * .6; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x2, y2); ctx.stroke();
+    crystal(x2, y2, len * .55, ang + .7, depth - 1);
+    crystal(x2, y2, len * .55, ang - .7, depth - 1);
+    crystal(x + Math.cos(ang) * len * .5, y + Math.sin(ang) * len * .5, len * .35, ang + 1.2, depth - 1);
+}
+function freeze() {
+    W = hero.clientWidth; H = hero.clientHeight;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.globalCompositeOperation = "source-over";
+    const mobile = W < 980;
+    ctx.filter = "grayscale(1) brightness(.7) contrast(1.1) blur(1.5px)";
+    drawCover(photo, mobile ? .7 : .62, mobile ? .2 : .3);
+    ctx.filter = "none";
+    ctx.globalCompositeOperation = "color"; ctx.fillStyle = "rgba(60,177,229,.28)"; ctx.fillRect(0, 0, W, H);
+    ctx.globalCompositeOperation = "source-over";
+    const veil = ctx.createLinearGradient(0, 0, W, H);
+    veil.addColorStop(0, "rgba(213,234,249,.10)"); veil.addColorStop(1, "rgba(213,234,249,.28)");
+    ctx.fillStyle = veil; ctx.fillRect(0, 0, W, H);
+    for (let i = 0; i < (W * H) / 260; i++) { ctx.fillStyle = `rgba(230,244,255,${Math.random() * .22})`; const s = Math.random() * 2.2; ctx.fillRect(Math.random() * W, Math.random() * H, s, s); }
+    ctx.strokeStyle = "rgba(230,244,255,.22)"; ctx.lineCap = "round";
+    for (let c = 0; c < 26; c++) crystal(Math.random() * W, Math.random() * H, 30 + Math.random() * 80, Math.random() * Math.PI * 2, 3);
+}
+function melt(x, y) {
+    ctx.globalCompositeOperation = "destination-out";
+    const R = W < 980 ? 70 : 95;
+    const steps = last ? Math.ceil(Math.hypot(x - last.x, y - last.y) / 12) : 1;
+    for (let i = 1; i <= steps; i++) {
+        const px = last ? last.x + (x - last.x) * i / steps : x, py = last ? last.y + (y - last.y) * i / steps : y;
+        const g = ctx.createRadialGradient(px, py, 0, px, py, R);
+        g.addColorStop(0, "rgba(0,0,0,.55)"); g.addColorStop(.6, "rgba(0,0,0,.18)"); g.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(px, py, R, 0, Math.PI * 2); ctx.fill();
+    }
+    last = { x, y };
+    ctx.globalCompositeOperation = "source-over";
+    document.getElementById("hint").classList.add("gone");
+    const now = performance.now();
+    if (now - lastCheck > 250) { lastCheck = now; measure(); }
+}
+function measure() {
+    const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+    let clear = 0, total = 0;
+    for (let i = 3; i < data.length; i += 4 * 97) { total++; if (data[i] < 90) clear++; }
+    const pct = Math.min(100, Math.round(clear / total * 160));
+    document.getElementById("meterFill").style.width = pct + "%";
+    document.getElementById("meterPct").textContent = pct + "%";
+    const deg = Math.round(-10 + pct * .35), el = document.getElementById("heroDeg");
+    el.textContent = (deg < 0 ? "−" + Math.abs(deg) : deg) + "°";
+    el.classList.toggle("hot", pct > 50);
+    if (pct > 15 && pct < 60 && !heroThawed) buddy("pensando", "Mmm… ya casi siento los pines 🤔");
+    if (pct >= 60 && !heroThawed) { heroThawed = true; buddy("feliz", "¡Descongelado! Ahora sí, a aprender 🔥"); }
+}
+function pointAt(e) { const r = hero.getBoundingClientRect(), t = e.touches ? e.touches[0] : e; melt(t.clientX - r.left, t.clientY - r.top); }
+hero.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") pointAt(e); });
+hero.addEventListener("pointerleave", () => { last = null; });
+hero.addEventListener("touchmove", pointAt, { passive: true });
+hero.addEventListener("touchend", () => { last = null; });
+photo.onload = () => {
+    freeze();
+    if (reduce) return;
+    let k = 0; const sx = W * (W < 980 ? .35 : .62), sy = H * .35;
+    const demo = setInterval(() => { k++; melt(sx + k * 9, sy + Math.sin(k / 3) * 14); if (k > 16) { clearInterval(demo); last = null; } }, 30);
+};
+let rt; let lastW = innerWidth;
+addEventListener("resize", () => { if (innerWidth === lastW) return; lastW = innerWidth; clearTimeout(rt); rt = setTimeout(freeze, 200); });
+
+/* =========================================================
+   2. DATOS — números que cuentan
+========================================================= */
+const countIo = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    countIo.unobserve(e.target);
+    const n = e.target, to = parseFloat(n.dataset.count), dec = Number(n.dataset.dec || 0), suf = n.dataset.suffix || "";
+    const fmt = (v) => v.toFixed(dec).replace(".", ",") + suf;
+    if (reduce) { n.textContent = fmt(to); return; }
+    const t0 = performance.now();
+    (function step(t) { const p = Math.min(1, (t - t0) / 1400), ease = 1 - Math.pow(1 - p, 3); n.textContent = fmt(to * ease); if (p < 1) requestAnimationFrame(step); })(t0);
+}), { threshold: .5 });
+document.querySelectorAll("[data-count]").forEach((n) => countIo.observe(n));
+
+/* =========================================================
+   3. VIDEOS
+========================================================= */
+const redName = (r) => ({ TIKTOK: "TikTok", INSTAGRAM: "Instagram", YOUTUBE: "YouTube" })[String(r).toUpperCase()] || r;
+document.getElementById("reels").innerHTML = CONFIG.videos.map((v, i) => {
+    const has = !!v.url, post = v.tipo === "post";
+    const action = has ? `${post ? "Ver publicación" : "Ver video"} en ${redName(v.red)} →` : "Próximamente";
+    return `<a class="reel rv in${has ? "" : " soon"}" ${has ? `href="${esc(v.url)}" target="_blank" rel="noopener"` : `href="#videos" aria-disabled="true"`} aria-label="${esc(v.titulo)}${/[?!…]$/.test(v.titulo) ? "" : "."} ${esc(action)}">
+        <span class="bg" style="background-image:url('${esc(v.portada || "img/equipo/grupo.jpg")}')"></span>
+        <span class="top"><span class="net">${esc(String(v.red).toUpperCase())}</span><span class="num">${String(i + 1).padStart(2, "0")}</span></span>
+        ${v.gancho ? `<span class="hook${v.ganchoArriba ? " arriba" : ""}">${v.gancho.map((g, k) => `<span${k === v.gancho.length - 1 ? ' class="hl"' : ""}>${esc(g)}</span>`).join("")}</span>` : ""}
+        <img class="buddy" src="img/icebit/icebit${v.pose ? "-" + esc(v.pose) : ""}.png" alt="" loading="lazy">
+        <span class="pins"></span>
+        <span class="cap">${v.tag ? `<i class="tag">${esc(v.tag)}</i>` : ""}<b>${esc(v.titulo)}</b>
+            <span class="go">${post ? "" : `<span class="play"><svg><use href="#i-play"/></svg></span>`}<small>${action}</small></span></span></a>`;
+}).join("");
+const handle = (u) => (u.match(/\/@?([\w.]+)\/?$/) || [])[1];
+document.getElementById("follow").innerHTML = `<p>Síguenos:</p>` + Object.entries(CONFIG.redes).filter(([, u]) => u).map(([n, u], k) =>
+    `<a class="btn ${k ? "cold" : "hot"}" href="${esc(u)}" target="_blank" rel="noopener">${esc(n)} · @${esc(handle(u) || "")}</a>`).join("");
+
+/* =========================================================
+   4. TEST
+========================================================= */
+const quiz = document.getElementById("quiz"), qBody = document.getElementById("qBody"), qNext = document.getElementById("qNext");
+const qFill = document.getElementById("qFill"), qTemp = document.getElementById("qTemp"), qHint = document.getElementById("qHint");
+let qi = 0, answers = [], picked = null, showingResult = false, lastFocus = null;
+const poseSrc = { sorprendido: "img/icebit/icebit-sorprendido.png", pensando: "img/icebit/icebit-pensando.png", feliz: "img/icebit/icebit-feliz.png", normal: "img/icebit/icebit.png" };
+
+function openQuiz() {
+    lastFocus = document.activeElement; qi = 0; answers = []; showingResult = false;
+    quiz.classList.add("open"); quiz.setAttribute("aria-hidden", "false"); document.body.classList.add("locked");
+    document.getElementById("buddy").classList.add("away");
+    drawQ(); setTimeout(() => document.getElementById("qClose").focus(), 50);
+}
+function closeQuiz() {
+    quiz.classList.remove("open"); quiz.setAttribute("aria-hidden", "true"); document.body.classList.remove("locked");
+    document.getElementById("buddy").classList.remove("away");
+    if (lastFocus) lastFocus.focus({ preventScroll: true });
+}
+document.addEventListener("click", (e) => { if (e.target.closest("[data-open-test]")) openQuiz(); });
+document.getElementById("qClose").addEventListener("click", closeQuiz);
+
+function tempOf(score, max) { const d = Math.round(-10 + (score / max) * 35); return (d < 0 ? "−" + Math.abs(d) : d) + "°"; }
+function drawQ() {
+    const Q = QUESTIONS[qi]; picked = answers[qi] ?? null;
+    qFill.style.width = `${(qi / QUESTIONS.length) * 100}%`;
+    const sum = answers.slice(0, qi).reduce((a, b) => a + b, 0);
+    qTemp.textContent = qi ? tempOf(sum, qi * 3) : "−10°";
+    qHint.textContent = `Pregunta ${qi + 1} de ${QUESTIONS.length}`;
+    qNext.textContent = qi === QUESTIONS.length - 1 ? "Ver resultado" : "Siguiente";
+    qNext.disabled = picked === null;
+    const pose = ["sorprendido", "pensando", "normal"][qi % 3];
+    qBody.innerHTML = `<div class="q-head"><img src="${poseSrc[pose]}" alt="" id="qIce"><div class="bubble"><small>PREGUNTA ${qi + 1}</small>${esc(Q.q)}</div></div>
+        <div class="opts" role="radiogroup" aria-label="${esc(Q.q)}">${Q.o.map((t, i) => `<button class="opt${picked === i ? " sel" : ""}" type="button" role="radio" aria-checked="${picked === i}" data-v="${i}" style="--i:${i}"><span class="k">${"ABCD"[i]}</span>${esc(t)}</button>`).join("")}</div>`;
+    qBody.querySelectorAll(".opt").forEach((o) => o.addEventListener("click", () => {
+        picked = Number(o.dataset.v);
+        qBody.querySelectorAll(".opt").forEach((x) => { x.classList.toggle("sel", x === o); x.setAttribute("aria-checked", x === o); });
+        qNext.disabled = false;
+        const ice = document.getElementById("qIce"); ice.style.animation = "none"; void ice.offsetWidth; ice.style.animation = "hop .5s cubic-bezier(.22,1,.36,1)";
+    }));
+}
+function drawResult() {
+    showingResult = true;
+    const score = answers.reduce((a, b) => a + b, 0);
+    const L = LEVELS.find((l) => score <= l.max);
+    store.setItem("meltecTest", JSON.stringify({ level: L.name, score }));
+    qFill.style.width = "100%"; qTemp.textContent = L.deg; qTemp.style.background = L.color;
+    qHint.textContent = "¡Listo!"; qNext.textContent = "Ver videos para descongelar"; qNext.disabled = false;
+    qBody.innerHTML = `<div class="result">
+        <img src="${poseSrc[L.pose]}" alt="">
+        <span class="badge" style="background:${L.color}">${L.deg} · TU FORMA DE APRENDER</span>
+        <h3>${L.name}</h3>
+        <p>${L.text}</p>
+        <div class="tip"><b>TU MISIÓN</b>${L.tip}</div>
+        <div class="actions"><button class="btn cold" type="button" id="qAgain">Repetir test</button><a class="btn cold" href="#fanzine" id="qZine">Ir al fanzine</a></div>
+    </div>`;
+    setTimeout(() => sparks(qBody.querySelector(".badge")), 200);
+    document.getElementById("qAgain").addEventListener("click", () => { qi = 0; answers = []; showingResult = false; qTemp.style.background = ""; drawQ(); });
+    document.getElementById("qZine").addEventListener("click", closeQuiz);
+}
+qNext.addEventListener("click", () => {
+    if (showingResult) { closeQuiz(); document.getElementById("videos").scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); return; }
+    if (picked === null) return;
+    answers[qi] = picked;
+    if (qi === QUESTIONS.length - 1) { drawResult(); return; }
+    qi++; drawQ();
+});
+addEventListener("keydown", (e) => {
+    if (!quiz.classList.contains("open")) return;
+    if (e.key === "Escape") return closeQuiz();
+    const k = e.key.toUpperCase();
+    if (!showingResult && "ABCD".includes(k) && k.length === 1 && !e.target.matches("textarea,input")) { const o = qBody.querySelector(`.opt[data-v="${"ABCD".indexOf(k)}"]`); if (o) o.click(); }
+});
+
+/* =========================================================
+   5. LO QUE NUNCA DIJE EN CLASE
+========================================================= */
+const cubes = document.getElementById("cubes");
+let mine = readJSON("meltecNunca", []);
+function cubeHTML(text, who) {
+    return `<button class="cube" type="button" aria-label="Cubo de hielo: tócalo para leer el mensaje"><span class="txt">${esc(text)}</span><span class="who">${who}</span><span class="tap">TOCA PARA DERRETIR</span></button>`;
+}
+function drawCubes() {
+    cubes.innerHTML = mine.map((t) => cubeHTML(t, "— tú")).join("") + NEVER.map((t) => cubeHTML(t, "— ejemplo")).join("") +
+        `<button class="cube add" type="button" id="addCube"><span class="plus">＋</span><span>Escribe lo que nunca dijiste en clase</span></button>`;
+    cubes.querySelectorAll(".cube:not(.add)").forEach((c) => c.addEventListener("click", () => {
+        if (c.classList.contains("melted")) return;
+        c.classList.add("melted"); c.setAttribute("aria-label", "Mensaje derretido");
+        if (!reduce) for (let i = 0; i < 6; i++) {
+            const d = document.createElement("span"); d.className = "drop";
+            d.style.left = 15 + Math.random() * 70 + "%"; d.style.top = "70%";
+            c.appendChild(d);
+            d.animate([{ transform: "translateY(0)", opacity: 1 }, { transform: `translateY(${60 + Math.random() * 60}px)`, opacity: 0 }], { duration: 700 + Math.random() * 500, delay: i * 80, easing: "ease-in" }).onfinish = () => d.remove();
+        }
+    }));
+    document.getElementById("addCube").addEventListener("click", openModal);
+}
+drawCubes();
+const modal = document.getElementById("modal"), cubeText = document.getElementById("cubeText"), cubeCount = document.getElementById("cubeCount");
+function openModal() { modal.classList.add("open"); modal.setAttribute("aria-hidden", "false"); document.body.classList.add("locked"); setTimeout(() => cubeText.focus(), 50); }
+function closeModal() { modal.classList.remove("open"); modal.setAttribute("aria-hidden", "true"); document.body.classList.remove("locked"); }
+document.getElementById("cubeCancel").addEventListener("click", closeModal);
+modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+addEventListener("keydown", (e) => { if (e.key === "Escape" && modal.classList.contains("open")) closeModal(); });
+cubeText.addEventListener("input", () => { cubeCount.textContent = `${cubeText.value.length} / 140`; });
+document.getElementById("cubeForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const t = cubeText.value.trim(); if (!t) return;
+    mine.unshift(t); store.setItem("meltecNunca", JSON.stringify(mine));
+    cubeText.value = ""; cubeCount.textContent = "0 / 140"; closeModal(); drawCubes();
+    const first = cubes.querySelector(".cube"); sparks(first, ["#AED9F5", "#D5EAF9", "#3CB1E5"]);
+    buddy("feliz", "¡Congelado! Alguien lo va a derretir pronto 🧊");
+});
+
+/* =========================================================
+   6. FANZINE
+========================================================= */
+const zSend = document.getElementById("zineSend"), zPdf = document.getElementById("zinePdf"), zNote = document.getElementById("zineNote");
+if (CONFIG.fanzine.formulario) zSend.href = CONFIG.fanzine.formulario; else { zSend.setAttribute("aria-disabled", "true"); zSend.textContent = "Aportes: próximamente"; }
+if (CONFIG.fanzine.pdf) {
+    zPdf.href = CONFIG.fanzine.pdf;
+    /* Si es la página imprimible (.html) se abre en otra pestaña; si es PDF, se descarga */
+    if (/\.html?$/i.test(CONFIG.fanzine.pdf)) { zPdf.removeAttribute("download"); zPdf.target = "_blank"; zPdf.rel = "noopener"; zPdf.textContent = "Imprimir edición #1"; }
+} else { zPdf.setAttribute("aria-disabled", "true"); zPdf.textContent = "Edición #1: próximamente"; }
+if (!CONFIG.fanzine.formulario) zNote.textContent = "Pronto podrás enviar tu aporte para la edición #2.";
+
+/* =========================================================
+   7. MERCH
+========================================================= */
+if (CONFIG.whatsapp) document.getElementById("merchLead").textContent = "Cada compra ayuda a que el proyecto siga. Para pedir, escríbenos por WhatsApp.";
+const wa = (name) =>CONFIG.whatsapp ? `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent("Hola MELTEC, quiero pedir: " + name)}` : "";
+document.getElementById("shop").innerHTML = CONFIG.merch.map((m) => {
+    if (!m.foto) return `<article class="item soon"><div class="pic"><img src="img/icebit/icebit-pensando.png" alt=""></div>
+        <div class="info"><h3>Próximo producto</h3><p class="desc">Estamos preparando algo nuevo. ¿Qué te gustaría que hiciéramos? Cuéntanos en redes.</p><span class="buy">Muy pronto</span></div></article>`;
+    const link = wa(m.nombre);
+    return `<article class="item rv in"><div class="pic" data-slot="${esc(m.foto)}"><img src="${esc(m.foto)}" alt="${esc(m.nombre)}" loading="lazy"></div>
+        <div class="info"><h3>${esc(m.nombre)}</h3>${m.desc ? `<p class="desc">${esc(m.desc)}</p>` : ""}${m.precio ? `<span class="price">${esc(m.precio)}</span>` : ""}
+        ${link ? `<a class="buy" href="${link}" target="_blank" rel="noopener">Pedir por WhatsApp →</a>` : `<span class="buy">Pedidos: próximamente</span>`}</div></article>`;
+}).join("");
+document.querySelectorAll("[data-slot] img").forEach((img) => {
+    const mark = () => img.parentElement.classList.add("slot-empty");
+    if (img.complete && img.naturalWidth === 0) mark(); else img.addEventListener("error", mark);
+});
+
+/* =========================================================
+   8. EQUIPO — en celular se descongelan al aparecer
+========================================================= */
+if (!matchMedia("(hover: hover)").matches) {
+    const thawIo = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("thaw", e.isIntersecting)), { threshold: .6 });
+    document.querySelectorAll(".member").forEach((m) => thawIo.observe(m));
+}
+
+/* Redes en el pie */
+document.getElementById("socials").innerHTML = Object.entries(CONFIG.redes).map(([n, u]) =>
+    u ? (n === "Instagram"
+        ? `<a class="ig" href="${esc(u)}" target="_blank" rel="noopener" aria-label="Síguenos en Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>@somos_meltec</a>`
+        : n === "TikTok"
+        ? `<a class="tt" href="${esc(u)}" target="_blank" rel="noopener" aria-label="Síguenos en TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.2v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.8 5.8 0 1 0 5 5.7V9.1a7.4 7.4 0 0 0 4.3 1.4V7.3a4.3 4.3 0 0 1-3.2-1.5z"/></svg>@meltec_edu</a>`
+        : `<a href="${esc(u)}" target="_blank" rel="noopener">${n}</a>`) :`<a aria-disabled="true" title="Próximamente" style="opacity:.5">${n}</a>`).join("");
+
+/* Punto de quiebre: el scroll mueve la animación (animaciones/bumper_A3_hielo_a_circuito).
+   Termina en 4.95 s, en el logo, antes del letrero final "CONOCÉ MELTEC" (voseo) que trae el export. */
+(() => {
+    const sec = document.getElementById("quiebre"), v = document.getElementById("qbVid");
+    if (!sec || !v) return;
+    const END = 4.95, caps = sec.querySelectorAll(".qb-cap"), deg = document.getElementById("qbDeg"),
+          fill = document.getElementById("qbFill"), hint = document.getElementById("qbHint");
+    const src = "animaciones/bumper_A3_hielo_a_circuito." + (v.canPlayType("video/webm") ? "webm" : "mp4");
+    let ready = false, target = 0, active = false;
+    // Se descarga completo como blob: así se puede saltar a cualquier punto aunque el servidor no lo permita.
+    // Si fetch no funciona (página abierta como archivo, file://), se usa el video directo, que ahí sí se puede saltar.
+    const use = (url) => { v.preload = "auto"; v.src = url; v.load(); };
+    v.addEventListener("loadeddata", () => { ready = true; v.pause(); seek(); });
+    const load = () => {
+        v.dataset.on = "1";
+        if (location.protocol === "file:") return use(src);
+        fetch(src).then((r) => { if (!r.ok) throw 0; return r.blob(); })
+            .then((b) => use(URL.createObjectURL(b)))
+            .catch(() => use(src));
+    };
+    // ¿se puede saltar dentro del video? (algunos servidores no lo permiten: ahí se reproduce hacia adelante)
+    let noSeek = false, asked = -1;
+    const canSeek = () => !noSeek;
+    const seek = () => {
+        if (!ready || v.seeking) return;
+        if (noSeek) {
+            if (target > v.currentTime + 0.05 && v.paused) v.play().catch(() => {});
+            return;
+        }
+        if (Math.abs(v.currentTime - target) > 0.015) { asked = target; v.currentTime = target; }
+    };
+    // si al saltar el video no llega a donde se pidió, el servidor no lo permite
+    v.addEventListener("seeked", () => { if (asked > 0.3 && Math.abs(v.currentTime - asked) > 0.25) { noSeek = true; seek(); } }, { capture: true });
+    v.addEventListener("timeupdate", () => { if (noSeek && (v.currentTime >= target || v.currentTime >= END)) v.pause(); });
+    v.addEventListener("seeked", seek);
+    const update = () => {
+        const r = sec.getBoundingClientRect(), span = sec.offsetHeight - innerHeight;
+        const p = Math.min(1, Math.max(0, -r.top / span));
+        target = p * END; seek();
+        const t = Math.round(-6 + p * 8);
+        deg.textContent = (t < 0 ? "−" : "") + Math.abs(t) + "°";
+        deg.classList.toggle("hot", t > 0);
+        fill.style.width = (p * 100) + "%";
+        const i = p < .4 ? 0 : p < .72 ? 1 : 2;
+        caps.forEach((c, k) => c.classList.toggle("on", k === i));
+        hint.style.opacity = p > .9 ? 0 : "";
+    };
+    let raf = 0;
+    addEventListener("scroll", () => { if (active && !raf) raf = requestAnimationFrame(() => { raf = 0; update(); }); }, { passive: true });
+    new IntersectionObserver((es) => {
+        active = es[0].isIntersecting;
+        if (active && !v.dataset.on) load();
+        if (active) update();
+    }, { rootMargin: "100% 0px" }).observe(sec);
+})();
+</script>
+</body>
+</html>
