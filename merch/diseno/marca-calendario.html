@@ -1,0 +1,28 @@
+﻿<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Marca de agua · calendario de escritorio</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+/* Capa transparente en el plano de la hoja (1000×1000 = hoja completa). Se imprime "multiplicada" sobre el papel. */
+html, body { margin: 0; background: transparent; }
+.page { position: relative; width: 1000px; height: 1000px; }
+/* logo grande, casi invisible, detrás de la cuadrícula */
+.ghost { position: absolute; left: 330px; top: 330px; width: 340px; opacity: .035; }
+/* Icebit en la celda vacía del domingo */
+.ice { position: absolute; left: 28px; top: 212px; width: 104px; transform: rotate(-6deg); }
+.cell-txt { position: absolute; left: 22px; top: 318px; width: 118px; text-align: center; font: 700 9px "Space Mono", monospace; letter-spacing: 1px; color: #1C4880; }
+/* firma en las celdas vacías del final */
+.sign { position: absolute; left: 430px; top: 812px; width: 255px; height: 112px; display: flex; align-items: center; gap: 14px; }
+.sign img { width: 62px; }
+.sign b { font: 900 24px Unbounded, sans-serif; color: #19203A; letter-spacing: -.5px; display: block; }
+.sign span { font: 700 9.5px "Space Mono", monospace; letter-spacing: 1.4px; color: #1C4880; display: block; margin-top: 4px; line-height: 1.5; }
+</style></head>
+<body>
+<div class="page">
+  <img class="ghost" src="../../img/logo-meltec.svg" alt="">
+  <img class="ice" src="../../img/icebit/icebit-feliz.png" alt="">
+  <div class="cell-txt">¡A DESCONGELAR!</div>
+  <div class="sign"><img src="../../img/logo-meltec.svg" alt=""><div><b>MELTEC</b><span>APRENDER SIN<br>CONGELARSE</span></div></div>
+</div>
+</body></html>
+

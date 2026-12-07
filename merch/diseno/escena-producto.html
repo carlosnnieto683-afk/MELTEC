@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Escena de producto MELTEC</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+/* Foto de producto MELTEC: estudio claro, disco de luz, pedestal de hielo y marca.
+   600×600 css, se exporta a 2x (1200×1200). Uso: escena-producto.html?p=camisetas | calendario | planificador */
+html, body { margin: 0; }
+.scene { position: relative; width: 600px; height: 600px; overflow: hidden; font-family: "Space Mono", monospace;
+  background: radial-gradient(ellipse 90% 70% at 50% 38%, #F4FAFE 0%, #DCEEFA 55%, #BCDCF3 100%); }
+/* disco de luz detrás del producto */
+.halo { position: absolute; left: 50%; top: 250px; width: 470px; height: 470px; margin: -235px 0 0 -235px; border-radius: 50%;
+  background: radial-gradient(circle, #FFFFFF 0%, #E9F5FD 45%, rgba(174,217,245,.55) 70%, rgba(174,217,245,0) 72%); }
+.ring { position: absolute; left: 50%; top: 250px; width: 470px; height: 470px; margin: -235px 0 0 -235px; border-radius: 50%; border: 1.5px dashed rgba(60,177,229,.35); }
+/* palabra gigante de fondo, solo contorno */
+.word { position: absolute; left: 0; right: 0; top: 60px; text-align: center; font: 900 var(--fs, 130px)/1 Unbounded, sans-serif; letter-spacing: -4px;
+  color: transparent; -webkit-text-stroke: 1.5px rgba(28,72,128,.16); white-space: nowrap; }
+.circuit { position: absolute; inset: 0; }
+/* barra superior */
+.tag { position: absolute; left: 24px; top: 22px; display: flex; align-items: center; gap: 8px; }
+.tag b { font: 700 9px "Space Mono", monospace; letter-spacing: 2px; background: #FFC93C; color: #19203A; padding: 6px 10px 5px; border-radius: 999px; box-shadow: 0 2px 0 #E0A820; }
+.brand { position: absolute; right: 24px; top: 18px; display: flex; align-items: center; gap: 8px; }
+.brand img { width: 26px; }
+.brand span { font: 900 15px Unbounded, sans-serif; color: #19203A; letter-spacing: -.3px; }
+/* pedestal */
+.pod { position: absolute; left: 0; top: 0; width: 600px; height: 600px; }
+.p { position: absolute; filter: drop-shadow(0 18px 18px rgba(25,32,58,.25)) drop-shadow(0 3px 5px rgba(25,32,58,.25)); }
+.shadow { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, rgba(25,32,58,.38), rgba(25,32,58,0)); }
+.icebit { position: absolute; filter: drop-shadow(0 6px 6px rgba(25,32,58,.25)); }
+.foot { position: absolute; left: 0; right: 0; bottom: 22px; text-align: center; font: 700 9.5px "Space Mono", monospace; letter-spacing: 3px; color: #1C4880; }
+.foot i { font-style: normal; color: #3CB1E5; padding: 0 8px; }
+.spark { position: absolute; width: 14px; height: 14px; }
+</style></head>
+<body>
+<div class="scene" id="arte">
+  <div class="halo"></div><div class="ring"></div>
+  <div class="word" id="word"></div>
+  <svg class="circuit" viewBox="0 0 600 600" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
+    <g stroke="#3CB1E5" opacity=".4">
+      <polyline points="0,150 40,150 62,128 110,128"/><circle cx="110" cy="128" r="3.5" fill="#E3F1FB"/>
+      <polyline points="0,172 30,172 46,188 80,188"/><circle cx="80" cy="188" r="3.5" fill="#E3F1FB"/>
+      <polyline points="600,190 566,190 546,170 500,170"/><circle cx="500" cy="170" r="3.5" fill="#E3F1FB"/>
+    </g>
+    <g stroke="#FFC93C" opacity=".85"><polyline points="600,214 556,214 542,228 516,228"/><circle cx="516" cy="228" r="3.5" fill="#E3F1FB"/></g>
+  </svg>
+  <!-- pedestal de hielo -->
+  <svg class="pod" viewBox="0 0 600 600">
+    <defs>
+      <linearGradient id="side" x1="0" x2="1"><stop offset="0" stop-color="#8EC3EA"/><stop offset=".45" stop-color="#D9EDFB"/><stop offset="1" stop-color="#7FB8E4"/></linearGradient>
+      <linearGradient id="top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E4F2FC"/></linearGradient>
+    </defs>
+    <ellipse cx="300" cy="530" rx="250" ry="22" fill="#19203A" opacity=".12"/>
+    <path d="M60 472 V506 A240 36 0 0 0 540 506 V472 Z" fill="url(#side)"/>
+    <path d="M60 506 A240 36 0 0 0 540 506" fill="none" stroke="#FFC93C" stroke-width="3"/>
+    <path d="M60 492 A240 36 0 0 0 540 492" fill="none" stroke="#FFFFFF" stroke-width="1" opacity=".7"/>
+    <ellipse cx="300" cy="472" rx="240" ry="36" fill="url(#top)"/>
+    <ellipse cx="300" cy="472" rx="240" ry="36" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+  </svg>
+  <div id="items"></div>
+  <svg class="spark" style="left:118px;top:96px" viewBox="0 0 14 14"><path d="M7 0 8.4 5.6 14 7 8.4 8.4 7 14 5.6 8.4 0 7 5.6 5.6Z" fill="#3CB1E5" opacity=".6"/></svg>
+  <svg class="spark" style="left:470px;top:110px;width:10px;height:10px" viewBox="0 0 14 14"><path d="M7 0 8.4 5.6 14 7 8.4 8.4 7 14 5.6 8.4 0 7 5.6 5.6Z" fill="#FFC93C"/></svg>
+  <svg class="spark" style="left:520px;top:372px;width:11px;height:11px" viewBox="0 0 14 14"><path d="M7 0 8.4 5.6 14 7 8.4 8.4 7 14 5.6 8.4 0 7 5.6 5.6Z" fill="#3CB1E5" opacity=".5"/></svg>
+  <div class="tag"><b>MERCH OFICIAL</b></div>
+  <div class="brand"><img src="../../img/logo-meltec.svg" alt=""><span>MELTEC</span></div>
+  <div class="foot" id="foot"></div>
+</div>
+<script>
+const P = new URLSearchParams(location.search).get("p") || "camisetas";
+const base = "recortes/";
+const FLOOR = 478;   // donde se apoyan los productos sobre el pedestal
+// w = ancho, l = izquierda, ar = alto/ancho del recorte, b = fracción del alto donde termina el producto
+const S = {
+  camisetas: { word: "MELTEC", fs: 104, foot: "CAMISETAS<i>·</i>2 DISEÑOS",
+    items: [
+      { src: "cut-chip.png", l: 22, w: 400, ar: 2240/3060, b: .98, sh: [60, 360] },
+      { src: "cut-modo.png", l: 362, w: 204, ar: 1720/1340, b: .975, r: 4, sh: [372, 196], dy: 6 }
+    ],
+    ice: { src: "icebit-feliz.png", l: 30, t: 418, w: 78, r: -8 } },
+  calendario: { word: "2027", foot: "CALENDARIO DE ESCRITORIO<i>·</i>2027",
+    items: [ { src: "cut-cal.png", l: 112, w: 344, ar: 1960/1820, b: .945, sh: [150, 300] } ],
+    ice: { src: "icebit-feliz.png", l: 452, t: 392, w: 90, r: 6 } },
+  planificador: { word: "2027", foot: "PLANIFICADOR SEMANAL<i>·</i>2027",
+    items: [ { src: "cut-plan.png", l: 62, w: 476, ar: 1700/2200, b: .92, sh: [80, 440] } ],
+    ice: null },
+  // lanyards: se muestran en diagonal, sin pedestal (foto "plana")
+  lanyard: { word: "MELTEC", fs: 104, foot: "LANYARDS<i>·</i>2 DISEÑOS", flat: true,
+    free: [ { src: "cut-lanyard.png", cx: 292, cy: 318, w: 140, ar: 1580/360, r: 46 } ],
+    ice: { src: "icebit-feliz.png", l: 462, t: 430, w: 92, r: 8 } }
+}[P];
+if (S.flat) document.querySelector(".pod").style.display = "none";
+document.getElementById("word").textContent = S.word;
+if (S.fs) document.getElementById("word").style.setProperty("--fs", S.fs + "px");
+document.getElementById("foot").innerHTML = S.foot;
+let html = "";
+for (const o of (S.free || [])) {
+  const h = o.w * o.ar;
+  html += `<img class="p" src="${base + o.src}" style="left:${o.cx - o.w / 2}px;top:${o.cy - h / 2}px;width:${o.w}px;transform:rotate(${o.r}deg)">`;
+}
+for (const o of (S.items || [])) {
+  const h = o.w * o.ar, top = FLOOR + (o.dy || 0) - h * o.b;
+  html += `<div class="shadow" style="left:${o.sh[0]}px;top:${FLOOR + (o.dy || 0) - 16}px;width:${o.sh[1]}px;height:30px"></div>`;
+  html += `<img class="p" src="${base + o.src}" style="left:${o.l}px;top:${top}px;width:${o.w}px;${o.r ? `transform:rotate(${o.r}deg)` : ""}">`;
+}
+const i = S.ice;
+if (i) html += `<img class="icebit" src="../../img/icebit/${i.src}" style="left:${i.l}px;top:${i.t}px;width:${i.w}px;transform:rotate(${i.r}deg)">`;
+document.getElementById("items").innerHTML = html;
+</script>
+</body></html>

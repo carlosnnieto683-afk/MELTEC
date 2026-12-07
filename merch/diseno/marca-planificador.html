@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Marca de agua · planificador</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+/* Capa transparente en el plano de la portada (1250×1000). */
+html, body { margin: 0; background: transparent; }
+.page { position: relative; width: 1250px; height: 1000px; }
+/* logo blanco dentro del recuadro azul, sobre el 2027 */
+.logo { position: absolute; left: 577px; top: 105px; width: 108px; filter: brightness(0) invert(1); opacity: .92; }
+.by { position: absolute; left: 388px; width: 487px; top: 232px; text-align: center; font: 700 13px "Space Mono", monospace; letter-spacing: 5px; color: #D5EAF9; opacity: .8; }
+/* Icebit pequeño en la esquina, como sticker impreso */
+.ice { position: absolute; right: 46px; bottom: 34px; width: 120px; transform: rotate(8deg); filter: drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff); }
+</style></head>
+<body>
+<div class="page">
+  <img class="logo" src="../../img/logo-meltec.svg" alt="">
+  <img class="ice" src="../../img/icebit/icebit.png" alt="">
+</div>
+</body></html>
