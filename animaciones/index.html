@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MELTEC animaciones web</title>
+<style>
+  :root { --bg:#0C306C; --panel:#0a2756; --txt:#FFFFFF; --sub:#B0F0FF; --acc:#F0B030; --line:#30A8CC; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,Segoe UI,sans-serif; background:var(--bg); color:var(--txt); padding:24px 16px; }
+  h1 { margin:0 0 4px; font-size:22px; letter-spacing:.08em; }
+  p.sub { margin:0 0 24px; color:var(--sub); font-size:14px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr)); gap:20px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  .stage { aspect-ratio:16/9; background:repeating-conic-gradient(#1060B0 0 25%, #0C306C 0 50%) 0 0/24px 24px; }
+  .stage.solid { background:#000; }
+  video { width:100%; height:100%; display:block; }
+  .meta { padding:10px 12px; font-size:13px; }
+  .meta b { color:var(--acc); }
+  .meta span { color:var(--sub); }
+  pre { margin:24px 0 0; background:#000; color:var(--sub); padding:14px; border-radius:8px; overflow-x:auto; font-size:12px; }
+</style>
+</head>
+<body>
+<h1>MELTEC · animaciones para web</h1>
+<p class="sub">El fondo a cuadros indica transparencia (WebM con alfa). Chrome, Edge y Firefox muestran la transparencia; Safari usa el MP4.</p>
+<div class="grid" id="grid"></div>
+
+<pre>&lt;!-- pieza con fondo (bumpers, intro) --&gt;
+&lt;video autoplay muted loop playsinline poster="intro_logo_poster.png"&gt;
+  &lt;source src="intro_logo.webm" type="video/webm"&gt;
+  &lt;source src="intro_logo.mp4"  type="video/mp4"&gt;
+&lt;/video&gt;
+
+&lt;!-- pieza transparente encima del contenido (mosca, chyron, titulos, transiciones) --&gt;
+&lt;video autoplay muted loop playsinline style="position:absolute;inset:0;width:100%;pointer-events:none"&gt;
+  &lt;source src="mosca_tv.webm" type='video/webm; codecs="vp9"'&gt;
+  &lt;source src="mosca_tv.mp4"  type="video/mp4"&gt;
+&lt;/video&gt;</pre>
+
+<script>
+  var piezas = [
+    ["intro_logo", "Intro del logo", false],
+    ["bumper_A2_error_motivacion", "Bumper A2 · error / motivación", false],
+    ["bumper_A3_hielo_a_circuito", "Bumper A3 · hielo a circuito", false],
+    ["mosca_tv", "Mosca de TV", true],
+    ["chyron_A2", "Chyron A2", true],
+    ["separador_S6", "Separador S6", true],
+    ["titulo_comp1", "Título comp 1", true],
+    ["titulo_comp2_cierre", "Título comp 2 · cierre", true],
+    ["titulo_comp3", "Título comp 3", true],
+    ["titulo_comp4", "Título comp 4", true],
+    ["transicion_X2_corriente", "Transición X2 · corriente", true],
+    ["transicion_X3B_deshielo", "Transición X3·B · deshielo", true]
+  ];
+  var g = document.getElementById("grid");
+  piezas.forEach(function (p) {
+    var c = document.createElement("div"); c.className = "card";
+    c.innerHTML = '<div class="stage' + (p[2] ? '' : ' solid') + '"><video autoplay muted loop playsinline controls>' +
+      '<source src="' + p[0] + '.webm" type=\'video/webm; codecs="vp9"\'><source src="' + p[0] + '.mp4" type="video/mp4"></video></div>' +
+      '<div class="meta"><b>' + p[1] + '</b><br><span>' + p[0] + '.webm · ' + p[0] + '.mp4' + (p[2] ? ' · transparente' : '') + '</span></div>';
+    g.appendChild(c);
+  });
+</script>
+</body>
+</html>
